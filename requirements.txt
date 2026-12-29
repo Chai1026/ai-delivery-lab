@@ -1,0 +1,6 @@
+# Reference environment: Python 3.12. Install the appropriate PyTorch build for your GPU.
+numpy==2.2.6
+scipy==1.18.1
+scikit-learn==1.7.2
+Pillow==11.3.0
+torch==2.8.0

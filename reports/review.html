@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN" data-portfolio="false" data-repository="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>商品图质检与工单分流 · Chai</title>
+  <style>*{box-sizing:border-box}
+:root{--bg:#0e1317;--panel:#161e23;--line:#2d393e;--ink:#f1f1e9;--faded:#a9b9bd;--mint:#a9f1ce;--orange:#ffb888;--blue:#80bfe0;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse 880px 540px at 80% -3%,#12363277,transparent),var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit;cursor:pointer}
+button{padding:0;background:transparent;border:none}
+a:hover,button:hover{color:var(--mint)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+a[hidden]{display:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25;font-weight:560;letter-spacing:-.025em}
+h1{font-size:clamp(30px,4.25vw,56px);text-wrap:balance}
+h2{font-size:clamp(18px,2vw,23px)}
+h3{font-size:16px;font-weight:500}
+.wrap{width:min(1080px,91vw);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.row,.top,nav,#brand,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:67px}
+nav{gap:28px}
+.top nav{font-size:14px;color:var(--faded)}
+#brand{font-size:20px;font-weight:600;letter-spacing:-.04em;line-height:1}
+#brandTitle{font-size:15px;color:var(--faded);font-weight:400;letter-spacing:0}
+.mark{display:flex;align-items:flex-end;gap:3px;transform:skew(-14deg)}
+.mark i{background:var(--mint);width:5px;height:15px;border-radius:1px}
+.mark i:nth-child(2){height:24px}
+.mark i:nth-child(3){height:19px}
+.intro{padding:42px 0 28px}
+.eyebrow,.fine,small{color:var(--faded);font-size:13px}
+.eyebrow{letter-spacing:.06em;color:var(--mint);margin-bottom:12px}
+.desc{line-height:1.7;color:#b9c9cb;margin-top:14px;max-width:900px;text-wrap:pretty}
+#tabs{gap:32px;justify-content:flex-start;border-bottom:1px solid var(--line);margin-bottom:22px}
+#tabs a{padding:12px 0 13px;color:var(--faded);font-size:17px;position:relative}
+#tabs b{font:13px var(--mono);margin-right:8px;opacity:.8}
+#tabs a[aria-current="page"]{color:var(--mint)}
+#tabs a[aria-current="page"]:after{content:"";height:2px;background:currentColor;position:absolute;inset:auto 0 -1px}
+.desk{display:grid;grid-template-columns:1fr 1.05fr;gap:20px}
+.card{display:flex;flex-direction:column;min-width:0;border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:clamp(19px,2.3vw,29px)}
+.illustration{background:linear-gradient(135deg,#1a242a,#151d21)}
+.illustration h2,.controls h2{font-size:19px}
+.points,.choice{display:flex;align-items:center;gap:4px}
+.points button{font-size:20px;width:34px;height:34px;border:1px solid #485259;border-radius:50%;line-height:1}
+.points span{color:var(--faded);font:13px var(--mono);margin:0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0 15px}
+.pair figure{margin:0;min-width:0}
+.picture{border-radius:10px;width:100%;aspect-ratio:1;image-rendering:pixelated;background-size:200% auto;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #ffffff13}
+figcaption{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;color:var(--faded)}
+.swatch{width:11px;height:11px;border-radius:3px;flex:none}
+#sampleText{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+#sampleText p,.smallcopy{font-size:14px;color:#bdcaca;margin-top:5px;line-height:1.65}
+.choice{background:var(--bg);padding:4px;border-radius:9px;flex-shrink:0}
+.choice button{font-size:13px;color:var(--faded);padding:5px 11px;border-radius:6px}
+.choice button[aria-pressed=true]{color:var(--ink);background:#354149}
+.sliderlabel{margin:23px 0 1px}
+.sliderlabel label{font-size:15px}
+output{font:20px/1.3 var(--mono);color:var(--mint)}
+input[type=range]{height:31px;width:100%;margin:4px 0;background:transparent;accent-color:var(--mint)}
+.adjust{font-size:13px;color:var(--faded)}
+#reset{color:var(--mint);white-space:nowrap}
+#meters{display:grid;gap:15px;margin:25px 0 20px}
+.meter p{font-size:14px}
+.meter p small{display:inline-block;white-space:nowrap;margin-left:4px;font:12px var(--mono)}
+.meter .val{white-space:nowrap}
+.meter .val{font:16px var(--mono);color:var(--meter)}
+.track{height:6px;border-radius:5px;background:#344248;overflow:hidden;margin-top:6px}
+.track span{display:block;height:100%;min-width:0;background:var(--meter);border-radius:inherit}
+#outcome{font-size:14px;line-height:1.65;margin-top:auto;padding:13px 15px;border-radius:9px;background:#0d1518}
+.green{color:var(--mint)}
+.orange{color:var(--orange)}
+.flow{display:grid;gap:17px;margin:21px 0}
+.chartRow{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:14px;align-items:baseline}
+.chartRow small{grid-column:1/-1}
+.chartRow strong{font:22px var(--mono);color:var(--mint)}
+.stack{display:flex;height:21px;gap:2px;border-radius:5px;overflow:hidden;grid-column:1/-1}
+.stack span{background:var(--mint);min-width:0}
+.stack span:nth-child(2){background:var(--orange)}
+.stack span:nth-child(3){background:#586a73}
+.key{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--faded)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.readout{margin:42px 0 27px}
+.readout>.row{flex-wrap:wrap;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:13px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:400;color:var(--faded);font-size:14px;background:#141c21}
+td{font-family:var(--mono)}
+tr>:first-child{text-align:left;font-family:inherit;padding-left:0}
+tr>th:first-child{padding-left:10px}
+tr>td:first-child{padding-left:10px}
+tbody tr:nth-child(2) td{color:var(--mint)}
+#decision{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+#decision h3{margin-bottom:7px;color:var(--ink)}
+#decision p,details div{font-size:15px;line-height:1.8;color:#bdc9cb}
+details{border-top:1px solid var(--line);padding:17px 0}
+details summary{cursor:pointer;font-size:15px}
+details div{padding:12px 0 0}
+details p+p{margin-top:8px}
+details a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#98a6aa;font:11px/1.65 var(--mono)}
+footer{border-top:1px solid var(--line);padding:23px 0 40px;color:var(--faded);font-size:13px}
+footer a{white-space:nowrap}
+@media(max-width:880px){.wrap{width:min(700px,91vw)}.desk{grid-template-columns:1fr}.pair{max-width:450px;margin-inline:auto;width:100%}.card{padding:23px}.desc{font-size:15px}.intro{padding:32px 0 19px}}
+@media(max-width:610px){
+  .top{min-height:57px}.wrap{width:91%}.top nav{font-size:13px;gap:15px}#brand{gap:9px;font-size:18px}#brandTitle{font-size:13px}
+  .mark i{width:4px}.mark{gap:2px}.intro{padding:28px 0 15px}.eyebrow{font-size:12px;letter-spacing:.02em}
+  #tabs{gap:23px;margin-bottom:16px}#tabs a{font-size:15px}#tabs b{font-size:12px;margin-right:5px}
+  .desk{gap:14px}.card{border-radius:14px;padding:17px}.pair{gap:10px;margin-top:17px}
+  .illustration h2,.controls h2{font-size:17px}.choice button{padding:6px 9px}.points button{height:32px;width:32px}
+  #controlHead,.illustration>.row{flex-wrap:wrap}.points span{margin:0 4px}.adjust{font-size:12px}.meter p{font-size:13px}
+  .readout{margin:34px 0 20px}#decision{grid-template-columns:1fr;gap:16px}#decision p,details div{font-size:14px}
+  table,tbody{display:block}thead{display:none}tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  tr{display:flex;flex-direction:column;min-width:0}tr>td:first-child,td{display:flex;flex-direction:column;padding:9px 0;font-size:14px;text-align:left;white-space:normal}
+  td[data-label]:before{content:attr(data-label);font:12px/1.65 -apple-system,sans-serif;color:var(--faded)}
+  footer{font-size:12px}
+}
+@media(max-width:355px){.wrap{width:92%}.card{padding:13px}#brandTitle{display:none}#tabs{gap:13px}#tabs b{display:none}#tabs a{font-size:14px}.pair figcaption{font-size:12px}.adjust{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.track span{transition:width .12s ease}}
+@media print{.wrap{width:100%}.top nav,.points,#reset{display:none}.card,table{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#controlHead.four{flex-wrap:wrap}
+.four .choice{flex-wrap:wrap;max-width:100%}
+.four .choice button{padding:5px 9px}
+#decision section:nth-child(n+3){border-top:1px solid var(--line);padding-top:18px}
+@media(min-width:611px) and (max-width:760px){th,td{padding-inline:5px;font-size:13px}}
+@media(max-width:380px){.four .choice{gap:2px}.four .choice button{padding:6px 7px;font-size:12px}}
+</style>
+</head>
+<body id="vision">
+  <header id="routing"><div class="top wrap">
+    <a id="brand" href="#vision"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span> Chai <span id="brandTitle"> / AI 实验</span></a>
+    <nav><a id="repo" hidden>GitHub ↗</a><button type="button" id="lang">English</button></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow" id="kicker"></p>
+      <h1 id="headline"></h1>
+      <p class="desc" id="summary"></p>
+    </section>
+    <nav id="tabs" aria-label="Projects">
+      <a href="#vision" id="visionTab"></a>
+      <a href="#routing" id="routingTab"></a>
+    </nav>
+    <div class="desk">
+      <section class="illustration card" id="sample"></section>
+      <section class="controls card">
+        <div id="controlHead" class="row"></div>
+        <div class="row sliderlabel"><label for="threshold" id="thresholdLabel"></label><output for="threshold" id="cutoff"></output></div>
+        <input id="threshold" type="range" step="1" min="0" max="201" value="0">
+        <div class="row adjust"><span id="hint"></span><button id="reset" type="button"></button></div>
+        <div id="meters"></div>
+        <div id="outcome" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="readout">
+      <div class="row"><h2 id="fixedTitle"></h2><span class="fine" id="testN"></span></div>
+      <div id="table"></div>
+      <div id="decision"></div>
+    </section>
+    <details id="method"><summary id="methodTitle"></summary><div id="methodBody"></div></details>
+    <details><summary id="dataTitle"></summary><div id="credits"></div><pre>The MIT License (MIT) Copyright © 2017 Zalando SE, https://tech.zalando.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre></details>
+    <footer><span id="footer"></span><a href="#" id="up"></a></footer>
+  </main>
+  <noscript>启用 JavaScript 即可查看交互评测。Enable JavaScript to explore the report.</noscript>
+  <script type="application/json" id="evidence">{"vision":{"data":{"seed":20261229,"device":"mps","audit":{"raw_train":60000,"raw_test":10000,"unique_test":10000,"duplicate_or_overlap":0,"train":24000,"validation":5000,"unused":31000,"test":10000,"cases_per_item":4},"parameters":32253,"epochs":4,"batch":192,"curve":[{"epoch":1,"train_bce":0.329003},{"epoch":2,"train_bce":0.182065},{"epoch":3,"train_bce":0.144199},{"epoch":4,"train_bce":0.132492}],"elapsed_seconds":21.71,"models":{"cosine":{"cutoff":0.8864460442088344,"validation":{"cases":{"valid":{"total":5000,"accepted":1192,"rate":0.2384,"interval":[0.226793,0.250409]},"substitute":{"total":5000,"accepted":185,"rate":0.037,"interval":[0.032113,0.042598]},"damage":{"total":5000,"accepted":250,"rate":0.05,"interval":[0.044297,0.056394]},"color":{"total":5000,"accepted":0,"rate":0.0,"interval":[0.0,0.000768]}},"pass_gate":false},"test":{"cases":{"valid":{"total":10000,"accepted":2342,"rate":0.2342,"interval":[0.226003,0.242602]},"substitute":{"total":10000,"accepted":358,"rate":0.0358,"interval":[0.032333,0.039623]},"damage":{"total":10000,"accepted":540,"rate":0.054,"interval":[0.049739,0.058604]},"color":{"total":10000,"accepted":0,"rate":0.0,"interval":[0.0,0.000384]}},"pass_gate":false}},"cnn":{"cutoff":0.8926223516464235,"validation":{"cases":{"valid":{"total":5000,"accepted":4560,"rate":0.912,"interval":[0.903828,0.919539]},"substitute":{"total":5000,"accepted":250,"rate":0.05,"interval":[0.044297,0.056394]},"damage":{"total":5000,"accepted":79,"rate":0.0158,"interval":[0.012697,0.019647]},"color":{"total":5000,"accepted":0,"rate":0.0,"interval":[0.0,0.000768]}},"pass_gate":true},"test":{"cases":{"valid":{"total":10000,"accepted":9178,"rate":0.9178,"interval":[0.912255,0.923024]},"substitute":{"total":10000,"accepted":403,"rate":0.0403,"interval":[0.036619,0.044334]},"damage":{"total":10000,"accepted":141,"rate":0.0141,"interval":[0.011969,0.016605]},"color":{"total":10000,"accepted":0,"rate":0.0,"interval":[0.0,0.000384]}},"pass_gate":true}}},"examples":[{"case":"valid","id":0,"partner":null,"requested":[250,182,129],"accepted":true,"score":0.9405550360679626,"scores":{"cosine":0.8626224182190976,"cnn":0.9405550360679626}},{"case":"valid","id":3,"partner":null,"requested":[250,182,129],"accepted":false,"score":0.4970184564590454,"scores":{"cosine":0.6963857947364144,"cnn":0.4970184564590454}},{"case":"substitute","id":2,"partner":1308,"requested":[160,211,246],"accepted":true,"score":0.9617742896080017,"scores":{"cosine":0.7066172957091326,"cnn":0.9617742896080017}},{"case":"damage","id":43,"partner":null,"requested":[160,211,246],"accepted":true,"score":0.930286169052124,"scores":{"cosine":0.7343355511794565,"cnn":0.930286169052124}},{"case":"damage","id":0,"partner":null,"requested":[208,169,247],"accepted":false,"score":1.2125433386245277e-05,"scores":{"cosine":0.6411511909583381,"cnn":1.2125433386245277e-05}},{"case":"color","id":0,"partner":null,"requested":[250,182,129],"accepted":false,"score":-1.0,"scores":{"cosine":-1.0,"cnn":-1.0}}],"versions":{"python":"3.12.13","numpy":"2.2.6","torch":"2.8.0","Pillow":"11.3.0"}},"series":{"cosine":{"grid":[0.0,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.055,0.06,0.065,0.07,0.075,0.08,0.085,0.09,0.095,0.1,0.105,0.11,0.115,0.12,0.125,0.13,0.135,0.14,0.145,0.15,0.155,0.16,0.165,0.17,0.175,0.18,0.185,0.19,0.195,0.2,0.205,0.21,0.215,0.22,0.225,0.23,0.235,0.24,0.245,0.25,0.255,0.26,0.265,0.27,0.275,0.28,0.285,0.29,0.295,0.3,0.305,0.31,0.315,0.32,0.325,0.33,0.335,0.34,0.345,0.35,0.355,0.36,0.365,0.37,0.375,0.38,0.385,0.39,0.395,0.4,0.405,0.41,0.415,0.42,0.425,0.43,0.435,0.44,0.445,0.45,0.455,0.46,0.465,0.47,0.475,0.48,0.485,0.49,0.495,0.5,0.505,0.51,0.515,0.52,0.525,0.53,0.535,0.54,0.545,0.55,0.555,0.56,0.565,0.57,0.575,0.58,0.585,0.59,0.595,0.6,0.605,0.61,0.615,0.62,0.625,0.63,0.635,0.64,0.645,0.65,0.655,0.66,0.665,0.67,0.675,0.68,0.685,0.69,0.695,0.7,0.705,0.71,0.715,0.72,0.725,0.73,0.735,0.74,0.745,0.75,0.755,0.76,0.765,0.77,0.775,0.78,0.785,0.79,0.795,0.8,0.805,0.81,0.815,0.82,0.825,0.83,0.835,0.84,0.845,0.85,0.855,0.86,0.865,0.87,0.875,0.88,0.885,0.8864460442088344,0.89,0.895,0.9,0.905,0.91,0.915,0.92,0.925,0.93,0.935,0.94,0.945,0.95,0.955,0.96,0.965,0.97,0.975,0.98,0.985,0.99,0.995,1.0],"values":[[10000,10000,10000,0],[10000,10000,10000,0],[10000,10000,9999,0],[10000,10000,9999,0],[10000,10000,9999,0],[10000,10000,9999,0],[10000,10000,9997,0],[10000,10000,9996,0],[10000,10000,9996,0],[9999,10000,9995,0],[9999,9999,9995,0],[9999,9998,9994,0],[9999,9998,9993,0],[9999,9998,9991,0],[9999,9997,9991,0],[9999,9996,9990,0],[9999,9994,9989,0],[9999,9990,9988,0],[9998,9987,9987,0],[9997,9984,9986,0],[9996,9980,9986,0],[9996,9977,9986,0],[9996,9975,9985,0],[9996,9974,9983,0],[9995,9971,9983,0],[9994,9969,9983,0],[9994,9964,9981,0],[9994,9960,9979,0],[9994,9957,9977,0],[9992,9955,9974,0],[9992,9949,9971,0],[9990,9941,9967,0],[9990,9938,9966,0],[9989,9930,9965,0],[9988,9925,9964,0],[9988,9915,9963,0],[9987,9913,9957,0],[9984,9904,9954,0],[9983,9900,9951,0],[9982,9893,9949,0],[9981,9882,9946,0],[9979,9875,9943,0],[9976,9870,9941,0],[9975,9859,9940,0],[9971,9852,9934,0],[9971,9842,9932,0],[9969,9833,9927,0],[9967,9829,9926,0],[9962,9818,9922,0],[9962,9811,9922,0],[9959,9805,9917,0],[9957,9793,9911,0],[9953,9783,9909,0],[9948,9774,9903,0],[9944,9762,9901,0],[9940,9751,9896,0],[9939,9745,9888,0],[9934,9732,9883,0],[9931,9722,9881,0],[9929,9707,9877,0],[9925,9691,9869,0],[9921,9680,9864,0],[9919,9666,9854,0],[9916,9658,9845,0],[9910,9651,9835,0],[9903,9640,9820,0],[9898,9625,9802,0],[9894,9607,9793,0],[9892,9595,9784,0],[9884,9571,9775,0],[9880,9559,9759,0],[9874,9546,9742,0],[9868,9533,9730,0],[9859,9521,9717,0],[9855,9506,9709,0],[9852,9488,9694,0],[9851,9476,9676,0],[9844,9459,9664,0],[9837,9444,9648,0],[9826,9431,9631,0],[9819,9409,9618,0],[9806,9393,9600,0],[9799,9372,9579,0],[9795,9358,9558,0],[9785,9334,9536,0],[9776,9317,9517,0],[9768,9294,9493,0],[9752,9279,9466,0],[9746,9257,9446,0],[9732,9222,9429,0],[9719,9198,9414,0],[9707,9167,9396,0],[9696,9141,9366,0],[9682,9114,9333,0],[9672,9085,9299,0],[9661,9066,9269,0],[9654,9042,9239,0],[9637,9015,9211,0],[9623,8985,9185,0],[9614,8962,9146,0],[9594,8932,9111,0],[9567,8899,9084,0],[9554,8862,9063,0],[9527,8818,9029,0],[9510,8780,8996,0],[9490,8738,8950,0],[9465,8697,8907,0],[9443,8658,8851,0],[9420,8619,8816,0],[9387,8562,8754,0],[9360,8517,8689,0],[9330,8475,8646,0],[9305,8424,8597,0],[9272,8379,8553,0],[9236,8324,8501,0],[9202,8270,8436,0],[9166,8211,8386,0],[9142,8153,8335,0],[9101,8093,8271,0],[9058,8007,8204,0],[9014,7949,8135,0],[8960,7867,8073,0],[8914,7792,8008,0],[8872,7712,7937,0],[8839,7643,7853,0],[8796,7558,7783,0],[8758,7480,7710,0],[8726,7380,7627,0],[8666,7286,7545,0],[8606,7185,7453,0],[8557,7092,7369,0],[8509,6985,7273,0],[8451,6883,7184,0],[8404,6778,7083,0],[8346,6650,6975,0],[8291,6532,6851,0],[8241,6426,6752,0],[8176,6307,6622,0],[8114,6177,6496,0],[8052,6054,6350,0],[7991,5907,6190,0],[7925,5772,6060,0],[7854,5632,5916,0],[7799,5482,5771,0],[7726,5344,5623,0],[7638,5181,5460,0],[7554,5016,5314,0],[7471,4844,5146,0],[7371,4655,4969,0],[7266,4477,4783,0],[7167,4303,4615,0],[7053,4128,4440,0],[6928,3963,4252,0],[6808,3793,4056,0],[6661,3602,3860,0],[6518,3429,3672,0],[6370,3275,3502,0],[6215,3102,3308,0],[6036,2935,3118,0],[5873,2743,2930,0],[5729,2569,2764,0],[5542,2413,2600,0],[5355,2234,2430,0],[5159,2089,2267,0],[4955,1905,2101,0],[4739,1746,1947,0],[4532,1587,1799,0],[4328,1424,1647,0],[4118,1277,1511,0],[3923,1135,1383,0],[3728,1007,1261,0],[3499,904,1127,0],[3296,790,1019,0],[3106,682,909,0],[2919,595,805,0],[2727,504,704,0],[2566,440,623,0],[2379,376,559,0],[2342,358,540,0],[2209,314,484,0],[2076,255,414,0],[1906,216,366,0],[1771,169,313,0],[1622,132,273,0],[1492,99,247,0],[1347,75,216,0],[1215,58,182,0],[1105,42,155,0],[1019,28,118,0],[913,19,97,0],[815,13,76,0],[718,7,55,0],[636,4,39,0],[551,1,26,0],[466,1,17,0],[398,0,10,0],[367,0,7,0],[365,0,5,0],[365,0,1,0],[365,0,0,0],[365,0,0,0],[0,0,0,0]],"fixed":178},"cnn":{"grid":[0.0,0.005,0.01,0.015,0.02,0.025,0.03,0.035,0.04,0.045,0.05,0.055,0.06,0.065,0.07,0.075,0.08,0.085,0.09,0.095,0.1,0.105,0.11,0.115,0.12,0.125,0.13,0.135,0.14,0.145,0.15,0.155,0.16,0.165,0.17,0.175,0.18,0.185,0.19,0.195,0.2,0.205,0.21,0.215,0.22,0.225,0.23,0.235,0.24,0.245,0.25,0.255,0.26,0.265,0.27,0.275,0.28,0.285,0.29,0.295,0.3,0.305,0.31,0.315,0.32,0.325,0.33,0.335,0.34,0.345,0.35,0.355,0.36,0.365,0.37,0.375,0.38,0.385,0.39,0.395,0.4,0.405,0.41,0.415,0.42,0.425,0.43,0.435,0.44,0.445,0.45,0.455,0.46,0.465,0.47,0.475,0.48,0.485,0.49,0.495,0.5,0.505,0.51,0.515,0.52,0.525,0.53,0.535,0.54,0.545,0.55,0.555,0.56,0.565,0.57,0.575,0.58,0.585,0.59,0.595,0.6,0.605,0.61,0.615,0.62,0.625,0.63,0.635,0.64,0.645,0.65,0.655,0.66,0.665,0.67,0.675,0.68,0.685,0.69,0.695,0.7,0.705,0.71,0.715,0.72,0.725,0.73,0.735,0.74,0.745,0.75,0.755,0.76,0.765,0.77,0.775,0.78,0.785,0.79,0.795,0.8,0.805,0.81,0.815,0.82,0.825,0.83,0.835,0.84,0.845,0.85,0.855,0.86,0.865,0.87,0.875,0.88,0.885,0.89,0.8926223516464235,0.895,0.9,0.905,0.91,0.915,0.92,0.925,0.93,0.935,0.94,0.945,0.95,0.955,0.96,0.965,0.97,0.975,0.98,0.985,0.99,0.995,1.0],"values":[[10000,10000,10000,0],[10000,2416,2312,0],[10000,2181,1976,0],[10000,2055,1791,0],[9999,1965,1686,0],[9999,1901,1600,0],[9998,1855,1525,0],[9998,1807,1471,0],[9998,1765,1422,0],[9998,1735,1385,0],[9998,1702,1351,0],[9998,1682,1318,0],[9998,1655,1296,0],[9998,1634,1275,0],[9998,1608,1249,0],[9998,1586,1227,0],[9998,1572,1200,0],[9998,1562,1188,0],[9998,1546,1165,0],[9996,1530,1153,0],[9996,1515,1139,0],[9996,1502,1120,0],[9996,1488,1107,0],[9996,1476,1092,0],[9996,1462,1075,0],[9995,1454,1066,0],[9995,1444,1048,0],[9995,1438,1042,0],[9993,1426,1027,0],[9993,1413,1015,0],[9993,1403,1000,0],[9993,1394,991,0],[9993,1386,982,0],[9993,1376,972,0],[9993,1365,967,0],[9992,1351,961,0],[9992,1341,951,0],[9991,1330,940,0],[9990,1324,930,0],[9990,1316,920,0],[9990,1309,907,0],[9989,1304,899,0],[9987,1296,888,0],[9987,1286,880,0],[9987,1277,874,0],[9987,1266,866,0],[9987,1255,859,0],[9987,1249,853,0],[9987,1243,848,0],[9987,1235,839,0],[9987,1224,832,0],[9987,1221,827,0],[9986,1218,817,0],[9985,1213,808,0],[9985,1202,802,0],[9984,1197,796,0],[9984,1190,793,0],[9983,1183,785,0],[9983,1177,780,0],[9983,1172,775,0],[9983,1168,770,0],[9983,1161,764,0],[9982,1154,759,0],[9981,1148,749,0],[9981,1142,743,0],[9981,1134,735,0],[9981,1129,732,0],[9981,1123,723,0],[9980,1115,714,0],[9978,1107,706,0],[9978,1101,700,0],[9975,1099,694,0],[9973,1088,691,0],[9973,1084,686,0],[9971,1078,680,0],[9970,1071,678,0],[9970,1066,672,0],[9970,1062,668,0],[9970,1058,665,0],[9969,1054,660,0],[9968,1046,653,0],[9967,1042,651,0],[9966,1035,644,0],[9964,1030,642,0],[9961,1025,636,0],[9961,1020,633,0],[9961,1015,628,0],[9959,1010,620,0],[9958,1004,613,0],[9955,1000,609,0],[9953,990,604,0],[9953,988,596,0],[9952,985,591,0],[9951,983,587,0],[9948,978,579,0],[9947,972,573,0],[9947,966,568,0],[9947,962,565,0],[9945,956,562,0],[9944,953,560,0],[9942,950,558,0],[9941,942,554,0],[9940,941,548,0],[9937,937,542,0],[9936,933,534,0],[9934,931,526,0],[9933,930,524,0],[9931,925,519,0],[9931,918,515,0],[9930,915,513,0],[9929,910,509,0],[9929,908,508,0],[9927,904,504,0],[9926,897,500,0],[9923,892,495,0],[9921,888,492,0],[9920,886,487,0],[9919,882,484,0],[9918,879,481,0],[9916,876,478,0],[9915,869,476,0],[9914,864,474,0],[9911,861,473,0],[9907,853,468,0],[9905,844,465,0],[9903,838,462,0],[9901,836,458,0],[9899,831,455,0],[9897,825,448,0],[9896,824,442,0],[9887,819,438,0],[9882,812,430,0],[9880,807,422,0],[9877,802,417,0],[9874,795,411,0],[9871,793,409,0],[9867,783,405,0],[9865,775,400,0],[9859,771,398,0],[9851,766,394,0],[9848,761,390,0],[9842,752,387,0],[9835,743,377,0],[9834,739,374,0],[9824,736,370,0],[9821,728,367,0],[9814,722,362,0],[9811,715,356,0],[9806,711,352,0],[9797,704,347,0],[9789,692,340,0],[9780,687,335,0],[9777,680,330,0],[9769,672,323,0],[9757,667,318,0],[9752,657,316,0],[9745,650,309,0],[9733,641,304,0],[9723,632,298,0],[9708,628,293,0],[9698,615,288,0],[9688,610,279,0],[9674,599,271,0],[9663,587,267,0],[9646,583,260,0],[9631,572,251,0],[9618,561,243,0],[9596,550,233,0],[9573,544,227,0],[9549,539,219,0],[9531,529,214,0],[9509,520,200,0],[9484,508,192,0],[9446,489,187,0],[9409,475,178,0],[9370,454,169,0],[9323,436,161,0],[9271,419,151,0],[9213,407,146,0],[9178,403,141,0],[9154,396,136,0],[9087,382,125,0],[8998,360,119,0],[8888,344,107,0],[8778,329,99,0],[8641,306,87,0],[8499,288,80,0],[8328,268,71,0],[8123,255,66,0],[7869,241,58,0],[7616,217,51,0],[7312,188,42,0],[6922,160,36,0],[6414,137,30,0],[5893,112,27,0],[5225,84,19,0],[4431,61,12,0],[3441,34,8,0],[2323,15,5,0],[1183,7,1,0],[273,1,1,0],[0,0,0,0]],"fixed":179}}},"routing":{"data":{"seed":20261229,"device":"cpu","audit":{"raw_train":10003,"raw_test":3080,"test_unique":3076,"overlap_keys":25,"duplicate_rows":30,"overlap_rows":25,"conflict_rows":2,"train":7956,"validation":1990,"test":3080,"classes":77},"features":{"word":8884,"char":12557},"elapsed_seconds":1.52,"models":{"centroid":{"cutoff":0.07524637513307053,"validation":{"total":1990,"correct":1587,"accuracy":0.797487,"automatic":1070,"mistakes":53,"review":920,"coverage":0.537688,"precision":0.950467,"interval":[0.935779,0.961933],"pass_gate":true,"macro_f1":0.794793},"test":{"total":3080,"correct":2498,"accuracy":0.811039,"automatic":1771,"mistakes":77,"review":1309,"coverage":0.575,"precision":0.956522,"interval":[0.945995,0.965072],"pass_gate":true,"macro_f1":0.810928},"confusions":[{"actual":"get_disposable_virtual_card","predicted":"disposable_card_limits","count":5},{"actual":"card_payment_not_recognised","predicted":"extra_charge_on_statement","count":3},{"actual":"disposable_card_limits","predicted":"get_disposable_virtual_card","count":3},{"actual":"fiat_currency_support","predicted":"exchange_via_app","count":2},{"actual":"top_up_by_bank_transfer_charge","predicted":"transfer_into_account","count":2},{"actual":"transfer_not_received_by_recipient","predicted":"transfer_timing","count":2}]},"svm":{"cutoff":0.2970653787148424,"validation":{"total":1990,"correct":1799,"accuracy":0.90402,"automatic":1780,"mistakes":89,"review":210,"coverage":0.894472,"precision":0.95,"interval":[0.938871,0.959191],"pass_gate":true,"macro_f1":0.899608},"test":{"total":3080,"correct":2782,"accuracy":0.903247,"automatic":2781,"mistakes":131,"review":299,"coverage":0.902922,"precision":0.952895,"interval":[0.944376,0.960163],"pass_gate":true,"macro_f1":0.903226},"confusions":[{"actual":"fiat_currency_support","predicted":"exchange_via_app","count":4},{"actual":"card_arrival","predicted":"card_delivery_estimate","count":3},{"actual":"why_verify_identity","predicted":"unable_to_verify_identity","count":3},{"actual":"why_verify_identity","predicted":"verify_my_identity","count":3},{"actual":"disposable_card_limits","predicted":"getting_virtual_card","count":3},{"actual":"top_up_failed","predicted":"top_up_reverted","count":3}]},"frozen":{"best_epoch":5,"curve":[{"epoch":1,"train_ce":0.828263,"validation_macro_f1":0.885357},{"epoch":2,"train_ce":0.282976,"validation_macro_f1":0.898591},{"epoch":3,"train_ce":0.211467,"validation_macro_f1":0.905976},{"epoch":4,"train_ce":0.169044,"validation_macro_f1":0.899191},{"epoch":5,"train_ce":0.143255,"validation_macro_f1":0.911294},{"epoch":6,"train_ce":0.123263,"validation_macro_f1":0.908797}],"fit_seconds":2.21,"trainable":29645,"cutoff":1.3074355125427246,"validation":{"total":1990,"correct":1817,"accuracy":0.913065,"automatic":1778,"mistakes":88,"review":212,"coverage":0.893467,"precision":0.950506,"interval":[0.939417,0.959653],"pass_gate":true,"macro_f1":0.911294},"test":{"total":3080,"correct":2815,"accuracy":0.913961,"automatic":2801,"mistakes":135,"review":279,"coverage":0.909416,"precision":0.951803,"interval":[0.943234,0.959135],"pass_gate":true,"macro_f1":0.91406},"confusions":[{"actual":"fiat_currency_support","predicted":"exchange_via_app","count":5},{"actual":"balance_not_updated_after_bank_transfer","predicted":"transfer_timing","count":5},{"actual":"card_delivery_estimate","predicted":"card_arrival","count":4},{"actual":"why_verify_identity","predicted":"verify_my_identity","count":3},{"actual":"pending_transfer","predicted":"transfer_timing","count":3},{"actual":"get_disposable_virtual_card","predicted":"getting_virtual_card","count":3}]},"lora":{"best_epoch":5,"curve":[{"epoch":1,"train_ce":0.769543,"validation_macro_f1":0.889977},{"epoch":2,"train_ce":0.243504,"validation_macro_f1":0.906066},{"epoch":3,"train_ce":0.167599,"validation_macro_f1":0.909212},{"epoch":4,"train_ce":0.129352,"validation_macro_f1":0.913604},{"epoch":5,"train_ce":0.092032,"validation_macro_f1":0.918055},{"epoch":6,"train_ce":0.076755,"validation_macro_f1":0.91778}],"fit_seconds":59.83,"trainable":54221,"cutoff":0.971837043762207,"validation":{"total":1990,"correct":1830,"accuracy":0.919598,"automatic":1854,"mistakes":92,"review":136,"coverage":0.931658,"precision":0.950378,"interval":[0.939528,0.959365],"pass_gate":true,"macro_f1":0.918055},"test":{"total":3080,"correct":2821,"accuracy":0.915909,"automatic":2913,"mistakes":158,"review":167,"coverage":0.945779,"precision":0.94576,"interval":[0.936933,0.953414],"pass_gate":false,"macro_f1":0.915954},"confusions":[{"actual":"card_delivery_estimate","predicted":"card_arrival","count":4},{"actual":"get_disposable_virtual_card","predicted":"getting_virtual_card","count":4},{"actual":"card_arrival","predicted":"card_delivery_estimate","count":3},{"actual":"card_payment_wrong_exchange_rate","predicted":"wrong_exchange_rate_for_cash_withdrawal","count":3},{"actual":"fiat_currency_support","predicted":"exchange_via_app","count":3},{"actual":"why_verify_identity","predicted":"verify_my_identity","count":3}]}},"versions":{"python":"3.12.13","numpy":"2.2.6","scipy":"1.18.1","scikit-learn":"1.7.2"}},"series":{"centroid":{"grid":[0.0,0.003131086998322825,0.00626217399664565,0.009393260994968476,0.0125243479932913,0.015655434991614127,0.018786521989936952,0.021917608988259774,0.0250486959865826,0.028179782984905425,0.031310869983228254,0.03444195698155108,0.037573043979873905,0.04070413097819672,0.04383521797651955,0.046966304974842374,0.0500973919731652,0.053228478971488025,0.05635956596981085,0.059490652968133675,0.06262173996645651,0.06575282696477933,0.06888391396310216,0.07201500096142498,0.07514608795974781,0.07524637513307053,0.07827717495807063,0.08140826195639345,0.08453934895471628,0.0876704359530391,0.09080152295136193,0.09393260994968475,0.09706369694800758,0.1001947839463304,0.10332587094465323,0.10645695794297605,0.10958804494129888,0.1127191319396217,0.11585021893794453,0.11898130593626735,0.12211239293459018,0.12524347993291302,0.12837456693123583,0.13150565392955865,0.13463674092788147,0.13776782792620432,0.14089891492452714,0.14403000192284995,0.14716108892117277,0.15029217591949562,0.15342326291781844,0.15655434991614126,0.15968543691446407,0.1628165239127869,0.16594761091110974,0.16907869790943256,0.17220978490775538,0.1753408719060782,0.17847195890440104,0.18160304590272386,0.18473413290104668,0.1878652198993695,0.19099630689769234,0.19412739389601516,0.19725848089433795,0.2003895678926608,0.20352065489098364,0.20665174188930646,0.20978282888762925,0.2129139158859521,0.21604500288427494,0.21917608988259776,0.22230717688092055,0.2254382638792434,0.22856935087756625,0.23170043787588906,0.23483152487421186,0.2379626118725347,0.24109369887085755,0.24422478586918037,0.24735587286750316,0.25048695986582603,0.25361804686414885,0.25674913386247167,0.2598802208607945,0.2630113078591173,0.2661423948574402,0.26927348185576294,0.27240456885408576,0.27553565585240863,0.27866674285073145,0.28179782984905427,0.2849289168473771,0.2880600038456999,0.2911910908440227,0.29432217784234554,0.29745326484066836,0.30058435183899124,0.30371543883731406,0.3068465258356369,0.3099776128339597,0.3131086998322825,0.31623978683060533,0.31937087382892815,0.32250196082725097,0.3256330478255738,0.32876413482389666,0.3318952218222195,0.3350263088205423,0.3381573958188651,0.34128848281718793,0.34441956981551075,0.34755065681383357,0.3506817438121564,0.35381283081047926,0.3569439178088021,0.36007500480712484,0.3632060918054477,0.36633717880377054,0.36946826580209335,0.3725993528004162,0.375730439798739,0.37886152679706186,0.3819926137953847,0.38512370079370745,0.3882547877920303,0.39138587479035314,0.3945169617886759,0.3976480487869988,0.4007791357853216,0.40391022278364447,0.4070413097819673,0.41017239678029005,0.4133034837786129,0.41643457077693574,0.4195656577752585,0.4226967447735814,0.4258278317719042,0.42895891877022707,0.4320900057685499,0.43522109276687265,0.4383521797651955,0.44148326676351834,0.4446143537618411,0.447745440760164,0.4508765277584868,0.4540076147568097,0.4571387017551325,0.46026978875345526,0.46340087575177813,0.46653196275010095,0.4696630497484237,0.4727941367467466,0.4759252237450694,0.4790563107433923,0.4821873977417151,0.48531848474003786,0.48844957173836073,0.49158065873668355,0.4947117457350063,0.4978428327333292,0.5009739197316521,0.5041050067299748,0.5072360937282977,0.5103671807266205,0.5134982677249433,0.5166293547232662,0.519760441721589,0.5228915287199117,0.5260226157182346,0.5291537027165575,0.5322847897148804,0.5354158767132031,0.5385469637115259,0.5416780507098488,0.5448091377081715,0.5479402247064944,0.5510713117048173,0.55420239870314,0.5573334857014629,0.5604645726997857,0.5635956596981085,0.5667267466964314,0.5698578336947542,0.5729889206930769,0.5761200076913998,0.5792510946897227,0.5823821816880455,0.5855132686863683,0.5886443556846911,0.591775442683014,0.5949065296813367,0.5980376166796596,0.6011687036779825,0.6042997906763052,0.6074308776746281,0.6105619646729509,0.6136930516712737,0.6168241386695965,0.6199552256679194,0.6230863126662421,0.626217399664565],"values":[[3080,582],[2990,524],[2907,470],[2839,425],[2763,384],[2699,345],[2628,306],[2567,286],[2518,269],[2460,243],[2417,228],[2362,208],[2309,192],[2273,180],[2228,172],[2178,159],[2124,143],[2077,133],[2036,125],[1987,115],[1947,106],[1906,100],[1865,92],[1817,85],[1771,77],[1771,77],[1726,74],[1688,69],[1646,64],[1610,60],[1586,57],[1545,52],[1513,48],[1473,44],[1447,44],[1408,44],[1369,42],[1340,38],[1302,33],[1265,32],[1236,30],[1207,26],[1176,25],[1140,22],[1114,19],[1071,18],[1048,17],[1019,14],[992,14],[965,14],[946,14],[917,12],[888,12],[866,12],[843,10],[824,9],[800,9],[779,8],[756,7],[739,7],[711,7],[693,7],[673,7],[644,5],[625,4],[602,4],[580,4],[560,3],[535,2],[519,2],[504,2],[483,2],[471,2],[455,2],[440,1],[428,1],[413,1],[398,1],[381,1],[366,1],[355,1],[345,1],[332,1],[317,1],[308,0],[298,0],[283,0],[272,0],[264,0],[251,0],[244,0],[236,0],[227,0],[219,0],[208,0],[203,0],[194,0],[189,0],[181,0],[172,0],[168,0],[161,0],[152,0],[147,0],[144,0],[142,0],[137,0],[136,0],[131,0],[125,0],[118,0],[113,0],[108,0],[104,0],[100,0],[95,0],[87,0],[84,0],[80,0],[76,0],[72,0],[72,0],[67,0],[63,0],[59,0],[54,0],[53,0],[51,0],[48,0],[43,0],[43,0],[42,0],[41,0],[41,0],[41,0],[37,0],[33,0],[31,0],[31,0],[29,0],[28,0],[26,0],[26,0],[25,0],[23,0],[21,0],[21,0],[16,0],[15,0],[14,0],[12,0],[9,0],[9,0],[9,0],[8,0],[8,0],[8,0],[8,0],[7,0],[7,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[3,0],[3,0],[2,0],[2,0],[2,0],[2,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[0,0]],"fixed":25},"svm":{"grid":[0.0,0.015806327622249164,0.03161265524449833,0.0474189828667475,0.06322531048899666,0.07903163811124583,0.094837965733495,0.11064429335574416,0.1264506209779933,0.1422569486002425,0.15806327622249167,0.17386960384474082,0.18967593146699,0.20548225908923914,0.22128858671148832,0.2370949143337375,0.2529012419559866,0.2687075695782358,0.284513897200485,0.2970653787148424,0.3003202248227341,0.31612655244498333,0.3319328800672325,0.34773920768948163,0.36354553531173084,0.37935186293398,0.39515819055622914,0.4109645181784783,0.42677084580072744,0.44257717342297664,0.45838350104522585,0.474189828667475,0.48999615628972415,0.5058024839119732,0.5216088115342224,0.5374151391564717,0.5532214667787207,0.56902779440097,0.5848341220232192,0.6006404496454683,0.6164467772677175,0.6322531048899667,0.6480594325122158,0.663865760134465,0.6796720877567141,0.6954784153789633,0.7112847430012124,0.7270910706234617,0.7428973982457108,0.75870372586796,0.7745100534902092,0.7903163811124583,0.8061227087347075,0.8219290363569566,0.8377353639792058,0.8535416916014549,0.8693480192237041,0.8851543468459533,0.9009606744682024,0.9167670020904517,0.9325733297127008,0.94837965733495,0.9641859849571991,0.9799923125794483,0.9957986402016974,1.0116049678239465,1.0274112954461958,1.043217623068445,1.0590239506906942,1.0748302783129433,1.0906366059351924,1.1064429335574415,1.1222492611796908,1.13805558880194,1.153861916424189,1.1696682440464383,1.1854745716686874,1.2012808992909365,1.2170872269131856,1.232893554535435,1.248699882157684,1.2645062097799333,1.2803125374021824,1.2961188650244315,1.3119251926466808,1.32773152026893,1.343537847891179,1.3593441755134281,1.3751505031356774,1.3909568307579265,1.4067631583801758,1.4225694860024247,1.438375813624674,1.4541821412469234,1.4699884688691724,1.4857947964914215,1.5016011241136706,1.51740745173592,1.533213779358169,1.5490201069804184,1.5648264346026672,1.5806327622249166,1.5964390898471656,1.612245417469415,1.6280517450916638,1.6438580727139132,1.6596644003361625,1.6754707279584116,1.6912770555806609,1.7070833832029098,1.722889710825159,1.7386960384474082,1.7545023660696575,1.7703086936919066,1.7861150213141557,1.8019213489364048,1.817727676558654,1.8335340041809034,1.8493403318031523,1.8651466594254016,1.8809529870476507,1.8967593146699,1.912565642292149,1.9283719699143982,1.9441782975366473,1.9599846251588966,1.9757909527811457,1.9915972804033948,2.007403608025644,2.023209935647893,2.0390162632701423,2.0548225908923916,2.0706289185146405,2.08643524613689,2.102241573759139,2.1180479013813884,2.1338542290036373,2.1496605566258866,2.1654668842481355,2.181273211870385,2.197079539492634,2.212885867114883,2.2286921947371323,2.2444985223593816,2.260304849981631,2.27611117760388,2.291917505226129,2.307723832848378,2.3235301604706273,2.3393364880928766,2.3551428157151255,2.370949143337375,2.386755470959624,2.402561798581873,2.4183681262041223,2.434174453826371,2.4499807814486205,2.46578710907087,2.481593436693119,2.497399764315368,2.5132060919376173,2.5290124195598667,2.5448187471821155,2.560625074804365,2.5764314024266137,2.592237730048863,2.6080440576711124,2.6238503852933617,2.639656712915611,2.65546304053786,2.671269368160109,2.687075695782358,2.702882023404607,2.7186883510268562,2.7344946786491056,2.750301006271355,2.766107333893604,2.781913661515853,2.7977199891381024,2.8135263167603517,2.8293326443826006,2.8451389720048494,2.8609452996270988,2.876751627249348,2.8925579548715974,2.9083642824938467,2.9241706101160956,2.939976937738345,2.955783265360594,2.971589592982843,2.987395920605092,3.0032022482273413,3.0190085758495906,3.03481490347184,3.0506212310940892,3.066427558716338,3.0822338863385874,3.0980402139608367,3.113846541583085,3.1296528692053345,3.145459196827584,3.161265524449833],"values":[[3080,298],[3053,281],[3036,268],[3014,256],[2999,251],[2974,233],[2956,220],[2938,210],[2921,200],[2908,188],[2892,178],[2886,176],[2874,172],[2860,162],[2851,160],[2836,154],[2824,150],[2807,141],[2791,134],[2781,131],[2774,129],[2758,125],[2742,120],[2721,110],[2703,104],[2689,99],[2674,92],[2653,86],[2632,80],[2620,78],[2604,74],[2591,70],[2573,68],[2559,66],[2544,62],[2528,60],[2510,57],[2488,53],[2470,51],[2446,47],[2433,46],[2416,45],[2401,43],[2383,40],[2371,39],[2353,34],[2338,32],[2317,31],[2305,30],[2289,30],[2278,30],[2265,30],[2249,28],[2229,27],[2206,25],[2189,22],[2167,18],[2139,18],[2118,17],[2095,15],[2080,15],[2064,15],[2046,15],[2021,15],[2003,14],[1983,13],[1954,13],[1928,11],[1910,11],[1895,11],[1875,11],[1853,11],[1827,11],[1816,10],[1784,9],[1761,9],[1743,9],[1724,9],[1709,9],[1683,9],[1655,8],[1629,8],[1605,7],[1582,7],[1552,7],[1529,7],[1501,7],[1471,7],[1442,7],[1422,6],[1395,6],[1365,5],[1347,5],[1321,4],[1289,3],[1268,3],[1247,3],[1220,2],[1188,2],[1167,2],[1148,2],[1131,2],[1104,2],[1081,2],[1055,2],[1033,2],[1011,2],[988,2],[959,2],[932,2],[899,2],[875,2],[848,2],[826,2],[808,2],[778,2],[750,2],[723,2],[701,2],[675,2],[653,2],[632,2],[608,2],[589,2],[568,2],[547,2],[532,2],[510,2],[487,2],[474,2],[451,2],[433,2],[417,2],[392,2],[375,2],[356,2],[345,2],[327,2],[317,1],[299,1],[285,1],[266,1],[248,1],[235,1],[228,1],[216,1],[208,0],[200,0],[185,0],[170,0],[162,0],[153,0],[147,0],[138,0],[130,0],[126,0],[116,0],[109,0],[102,0],[98,0],[93,0],[84,0],[78,0],[70,0],[67,0],[63,0],[57,0],[55,0],[53,0],[47,0],[47,0],[45,0],[41,0],[39,0],[35,0],[31,0],[28,0],[26,0],[23,0],[22,0],[22,0],[19,0],[16,0],[16,0],[16,0],[13,0],[13,0],[11,0],[8,0],[7,0],[7,0],[6,0],[6,0],[4,0],[3,0],[2,0],[2,0],[2,0],[2,0],[2,0],[1,0],[0,0]],"fixed":19},"frozen":{"grid":[0.0,0.0958741453933716,0.1917482907867432,0.28762243618011474,0.3834965815734864,0.47937072696685795,0.5752448723602295,0.671119017753601,0.7669931631469727,0.8628673085403443,0.9587414539337159,1.0546155993270876,1.150489744720459,1.2463638901138305,1.3074355125427246,1.342238035507202,1.438112180900574,1.5339863262939455,1.6298604716873168,1.7257346170806886,1.82160876247406,1.9174829078674318,2.0133570532608034,2.109231198654175,2.2051053440475465,2.300979489440918,2.3968536348342897,2.492727780227661,2.588601925621033,2.684476071014404,2.780350216407776,2.876224361801148,2.972098507194519,3.067972652587891,3.1638467979812623,3.2597209433746337,3.355595088768006,3.4514692341613773,3.5473433795547487,3.64321752494812,3.7390916703414923,3.8349658157348636,3.930839961128235,4.026714106521607,4.122588251914978,4.21846239730835,4.314336542701722,4.410210688095093,4.5060848334884644,4.601958978881836,4.697833124275208,4.793707269668579,4.889581415061951,4.985455560455322,5.081329705848694,5.177203851242066,5.273077996635437,5.368952142028808,5.464826287422181,5.560700432815552,5.656574578208923,5.752448723602296,5.848322868995667,5.944197014389038,6.040071159782411,6.135945305175782,6.231819450569153,6.327693595962525,6.423567741355896,6.519441886749267,6.6153160321426405,6.711190177536012,6.807064322929383,6.902938468322755,6.998812613716126,7.094686759109497,7.190560904502869,7.28643504989624,7.382309195289611,7.4781833406829845,7.574057486076356,7.669931631469727,7.765805776863099,7.86167992225647,7.957554067649841,8.053428213043214,8.149302358436584,8.245176503829956,8.341050649223329,8.4369247946167,8.532798940010071,8.628673085403443,8.724547230796814,8.820421376190186,8.916295521583557,9.012169666976929,9.108043812370301,9.203917957763672,9.299792103157044,9.395666248550416,9.491540393943787,9.587414539337159,9.683288684730531,9.779162830123902,9.875036975517274,9.970911120910644,10.066785266304016,10.162659411697389,10.25853355709076,10.354407702484131,10.450281847877502,10.546155993270874,10.642030138664246,10.737904284057617,10.833778429450991,10.929652574844361,11.025526720237734,11.121400865631104,11.217275011024476,11.313149156417847,11.409023301811219,11.504897447204591,11.600771592597962,11.696645737991334,11.792519883384704,11.888394028778077,11.984268174171447,12.080142319564821,12.17601646495819,12.271890610351564,12.367764755744936,12.463638901138307,12.559513046531679,12.65538719192505,12.751261337318422,12.847135482711792,12.943009628105164,13.038883773498535,13.134757918891907,13.230632064285281,13.32650620967865,13.422380355072024,13.518254500465394,13.614128645858766,13.710002791252137,13.80587693664551,13.90175108203888,13.997625227432252,14.093499372825624,14.189373518218995,14.285247663612367,14.381121809005737,14.47699595439911,14.57287009979248,14.668744245185854,14.764618390579223,14.860492535972597,14.956366681365969,15.05224082675934,15.148114972152712,15.243989117546082,15.339863262939454,15.435737408332825,15.531611553726197,15.627485699119568,15.72335984451294,15.819233989906314,15.915108135299683,16.010982280693057,16.106856426086427,16.202730571479798,16.298604716873168,16.394478862266542,16.490353007659913,16.586227153053287,16.682101298446657,16.777975443840027,16.8738495892334,16.969723734626772,17.065597880020142,17.161472025413513,17.257346170806887,17.353220316200257,17.449094461593628,17.544968606987002,17.640842752380372,17.736716897773746,17.832591043167113,17.928465188560487,18.024339333953858,18.120213479347232,18.216087624740602,18.311961770133973,18.407835915527343,18.503710060920717,18.599584206314088,18.695458351707458,18.791332497100832,18.887206642494203,18.983080787887573,19.078954933280944,19.174829078674318],"values":[[3080,265],[3060,250],[3041,242],[3012,224],[2986,211],[2961,201],[2940,192],[2925,180],[2900,171],[2877,161],[2863,157],[2847,150],[2833,147],[2812,136],[2801,135],[2792,132],[2759,120],[2729,108],[2712,104],[2687,98],[2671,96],[2646,90],[2623,85],[2605,82],[2591,82],[2574,78],[2547,72],[2527,70],[2503,63],[2485,59],[2459,52],[2430,48],[2406,46],[2383,45],[2360,45],[2338,43],[2311,39],[2285,38],[2262,35],[2230,34],[2210,34],[2178,32],[2150,31],[2131,29],[2106,24],[2075,22],[2033,20],[2013,20],[1985,20],[1959,18],[1917,14],[1885,14],[1847,12],[1816,12],[1784,10],[1748,10],[1708,10],[1671,9],[1639,8],[1600,8],[1553,7],[1518,6],[1480,5],[1436,5],[1400,4],[1362,3],[1324,3],[1303,3],[1267,3],[1226,3],[1200,2],[1158,1],[1134,1],[1102,1],[1064,1],[1041,1],[1018,1],[984,1],[952,1],[928,1],[895,1],[861,1],[828,1],[793,1],[766,1],[742,1],[718,1],[695,1],[666,1],[646,1],[626,1],[602,1],[576,1],[562,1],[541,0],[524,0],[505,0],[486,0],[467,0],[451,0],[433,0],[420,0],[405,0],[384,0],[369,0],[358,0],[343,0],[335,0],[318,0],[309,0],[297,0],[286,0],[274,0],[262,0],[250,0],[241,0],[228,0],[216,0],[205,0],[196,0],[184,0],[175,0],[164,0],[154,0],[151,0],[140,0],[134,0],[125,0],[122,0],[117,0],[113,0],[109,0],[98,0],[92,0],[88,0],[82,0],[79,0],[77,0],[73,0],[68,0],[66,0],[60,0],[58,0],[56,0],[52,0],[43,0],[42,0],[42,0],[40,0],[37,0],[37,0],[35,0],[33,0],[27,0],[26,0],[23,0],[23,0],[23,0],[21,0],[17,0],[16,0],[15,0],[14,0],[12,0],[11,0],[10,0],[10,0],[9,0],[9,0],[9,0],[9,0],[7,0],[7,0],[7,0],[7,0],[7,0],[7,0],[6,0],[5,0],[5,0],[5,0],[4,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[1,0],[1,0],[1,0],[1,0],[1,0],[0,0]],"fixed":14},"lora":{"grid":[0.0,0.09258839166641236,0.18517678333282472,0.2777651749992371,0.37035356666564945,0.4629419583320618,0.5555303499984742,0.6481187416648865,0.7407071333312989,0.8332955249977112,0.9258839166641236,0.971837043762207,1.018472308330536,1.1110606999969483,1.2036490916633606,1.296237483329773,1.3888258749961855,1.4814142666625978,1.57400265832901,1.6665910499954224,1.7591794416618347,1.8517678333282472,1.9443562249946595,2.036944616661072,2.1295330083274844,2.2221213999938967,2.314709791660309,2.4072981833267213,2.4998865749931336,2.592474966659546,2.685063358325958,2.777651749992371,2.8702401416587833,2.9628285333251956,3.055416924991608,3.14800531665802,3.240593708324433,3.333182099990845,3.425770491657257,3.5183588833236694,3.610947274990082,3.7035356666564945,3.796124058322907,3.888712449989319,3.9813008416557314,4.073889233322144,4.1664776249885564,4.259066016654969,4.351654408321381,4.444242799987793,4.536831191654206,4.629419583320618,4.72200797498703,4.814596366653443,4.907184758319855,4.999773149986267,5.0923615416526795,5.184949933319092,5.277538324985504,5.370126716651916,5.462715108318329,5.555303499984742,5.647891891651154,5.7404802833175665,5.833068674983979,5.925657066650391,6.0182454583168035,6.110833849983216,6.203422241649628,6.29601063331604,6.388599024982454,6.481187416648866,6.573775808315278,6.66636419998169,6.758952591648102,6.851540983314514,6.9441293749809265,7.036717766647339,7.129306158313751,7.221894549980164,7.314482941646577,7.407071333312989,7.499659724979401,7.592248116645814,7.684836508312226,7.777424899978638,7.8700132916450505,7.962601683311463,8.055190074977876,8.147778466644288,8.2403668583107,8.332955249977113,8.425543641643525,8.518132033309938,8.61072042497635,8.703308816642762,8.795897208309174,8.888485599975587,8.981073991641999,9.073662383308411,9.166250774974824,9.258839166641236,9.351427558307648,9.44401594997406,9.536604341640473,9.629192733306885,9.721781124973297,9.81436951663971,9.906957908306122,9.999546299972534,10.092134691638947,10.184723083305359,10.277311474971773,10.369899866638184,10.462488258304598,10.555076649971008,10.647665041637422,10.740253433303833,10.832841824970247,10.925430216636657,11.018018608303072,11.110606999969484,11.203195391635894,11.295783783302308,11.388372174968719,11.480960566635133,11.573548958301544,11.666137349967958,11.758725741634368,11.851314133300782,11.943902524967195,12.036490916633607,12.12907930830002,12.221667699966432,12.314256091632844,12.406844483299256,12.499432874965668,12.59202126663208,12.684609658298493,12.777198049964907,12.869786441631318,12.962374833297732,13.054963224964142,13.147551616630556,13.240140008296967,13.33272839996338,13.425316791629792,13.517905183296204,13.610493574962618,13.703081966629028,13.795670358295443,13.888258749961853,13.980847141628267,14.073435533294678,14.166023924961092,14.258612316627502,14.351200708293916,14.443789099960329,14.536377491626741,14.628965883293153,14.721554274959566,14.814142666625978,14.906731058292388,14.999319449958803,15.091907841625213,15.184496233291627,15.277084624958041,15.369673016624452,15.462261408290864,15.554849799957276,15.647438191623689,15.740026583290101,15.832614974956513,15.925203366622926,16.017791758289338,16.110380149955752,16.202968541622162,16.295556933288577,16.388145324954987,16.4807337166214,16.57332210828781,16.665910499954226,16.758498891620636,16.85108728328705,16.943675674953464,17.036264066619875,17.12885245828629,17.2214408499527,17.31402924161911,17.406617633285524,17.499206024951935,17.59179441661835,17.68438280828476,17.776971199951173,17.869559591617584,17.962147983283998,18.05473637495041,18.147324766616823,18.239913158283233,18.332501549949647,18.425089941616058,18.517678333282472],"values":[[3080,259],[3065,250],[3040,235],[3018,223],[3002,210],[2991,201],[2977,192],[2960,179],[2944,171],[2934,166],[2920,160],[2913,158],[2907,154],[2888,148],[2877,142],[2855,131],[2846,128],[2834,123],[2824,121],[2809,116],[2790,107],[2773,103],[2757,100],[2740,95],[2717,88],[2703,86],[2684,83],[2663,80],[2649,78],[2622,72],[2597,67],[2583,64],[2558,59],[2539,55],[2519,53],[2504,51],[2483,47],[2461,43],[2442,43],[2423,42],[2397,40],[2373,39],[2356,38],[2335,36],[2315,36],[2293,35],[2280,35],[2261,33],[2226,28],[2200,28],[2172,28],[2144,28],[2120,28],[2093,25],[2075,23],[2050,22],[2022,20],[1999,17],[1978,17],[1945,16],[1926,15],[1883,15],[1850,15],[1822,14],[1778,13],[1754,13],[1721,12],[1694,10],[1669,10],[1646,10],[1602,7],[1573,7],[1534,6],[1499,5],[1479,5],[1455,5],[1432,5],[1400,4],[1375,4],[1346,3],[1316,3],[1287,3],[1261,3],[1227,2],[1198,2],[1164,2],[1136,2],[1111,2],[1077,2],[1042,2],[1013,2],[982,2],[957,2],[935,2],[901,0],[877,0],[854,0],[824,0],[797,0],[773,0],[751,0],[720,0],[694,0],[664,0],[630,0],[602,0],[582,0],[556,0],[545,0],[525,0],[500,0],[482,0],[462,0],[442,0],[426,0],[413,0],[387,0],[375,0],[360,0],[341,0],[322,0],[306,0],[289,0],[275,0],[265,0],[251,0],[241,0],[230,0],[217,0],[207,0],[202,0],[192,0],[184,0],[174,0],[168,0],[156,0],[148,0],[138,0],[134,0],[128,0],[126,0],[116,0],[114,0],[110,0],[109,0],[107,0],[103,0],[98,0],[97,0],[92,0],[88,0],[81,0],[77,0],[75,0],[72,0],[71,0],[70,0],[69,0],[67,0],[65,0],[64,0],[60,0],[56,0],[55,0],[50,0],[47,0],[46,0],[43,0],[43,0],[38,0],[36,0],[34,0],[34,0],[32,0],[31,0],[28,0],[25,0],[24,0],[22,0],[20,0],[19,0],[17,0],[16,0],[15,0],[13,0],[11,0],[9,0],[8,0],[8,0],[7,0],[6,0],[6,0],[6,0],[5,0],[5,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[0,0]],"fixed":11}}}}</script>
+  <script>const PAIRS = 'data:image/png;base64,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';</script>
+  <script>'use strict';
+const el = id => document.getElementById(id);
+const lab = JSON.parse(el('evidence').textContent);
+const doc = document.documentElement;
+const locationUrl = () => new URL(window.location.href);
+const portfolio = doc.dataset.portfolio === 'true';
+const repo = doc.dataset.repository;
+const en = locationUrl().searchParams.get('lang') === 'en';
+const t = (zh, eng) => en ? eng : zh;
+const int = n => Number(n).toLocaleString('en-US');
+const percent = x => x === null ? '—' : (100 * x).toFixed(2) + '%';
+const src = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const text = (id, value) => {el(id).textContent = value};
+const fmt = (n, scale=4) => n.toFixed(scale);
+const caseNames = {
+  valid:t('合格图','Valid edit'), substitute:t('换错商品','Wrong item'),
+  damage:t('局部缺损','Missing patch'), color:t('底色不符','Wrong color')
+};
+const methodNames = {cnn:'CNN', cosine:t('像素余弦','Cosine'), svm:'SVM', centroid:t('质心','Centroid'),frozen:t('冻结编码器','Frozen'),lora:'LoRA'};
+const classes = Object.keys(caseNames);
+const state = { vision:{model:'cnn', i:0}, routing:{model:'svm'} };
+let task, vision, config, data;
+const slider = el('threshold');
+const tint = ok => ok ? 'green' : 'orange';
+const dot = color => `<i style="background:${color}"></i>`;
+
+function header() {
+  doc.lang = en ? 'en' : 'zh-CN';
+  text('lang', t('English','中文'));
+  el('lang').onclick = () => {
+    const url=locationUrl();
+    url.searchParams.set('lang',en?'zh':'en');
+    window.location.assign(url.href);
+  };
+  if (portfolio) {
+    el('brand').href = './index.html?lang=' + (en?'en':'zh') + '#about';
+    text('brandTitle',t(' / 返回作品集',' / Portfolio'));
+  } else text('brandTitle',t(' / AI 实验',' / AI lab'));
+  if (repo === 'https://github.com/Chai1026/ai-delivery-lab') {
+    el('repo').href=repo;
+    el('repo').hidden=false;
+  }
+  text('kicker',t('个人模拟项目  /  公开数据离线评测','Personal simulations  /  Offline evaluation on public data'));
+  el('visionTab').innerHTML = '<b>01</b>'+t('商品图质检','Image review');
+  el('routingTab').innerHTML = '<b>02</b>'+t('工单分流','Ticket routing');
+  text('reset',t('恢复验证阈值 ↺','Reset cutoff ↺'));
+  text('fixedTitle',t('固定阈值下的测试结果','Held-out results at frozen cutoffs'));
+  text('methodTitle',t('实验怎么做，阈值怎么选？','How were the models tested and cutoffs chosen?'));
+  text('dataTitle',t('数据来源与许可','Data and licenses'));
+  text('footer',t('Chai · 个人实验，代码与复跑由 Codex 辅助。','Chai · Personal experiments with Codex assistance for code and reruns.'));
+  text('up',t('回到顶部 ↑','Top ↑'));
+  el('up').onclick = e => {e.preventDefault(); window.scrollTo(0,0)};
+  el('credits').innerHTML = `<p>${src('https://github.com/zalandoresearch/fashion-mnist','Fashion-MNIST')} · Zalando Research · MIT. ${t('展示的是变换后的公开服饰样本，不含客户商品图。','The edited examples come from public fashion images.')}</p>
+  <p>${src('https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data','BANKING77')} · Casanueva et al. (2020) · ${src('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. ${t('仅用英文语料训练与评测，展示聚合计数。','English data used for training and evaluation. Counts are aggregated.')}</p>`;
+}
+
+function meter(label, value, kind='mint', counts=null) {
+  const w = value === null ? 0 : Math.max(0,Math.min(100,value*100));
+  const ratio = counts?.[1] ? `<small>${int(counts[0])} / ${int(counts[1])}</small>` : '';
+  return `<div class="meter" style="--meter:var(--${kind})"><div class="row"><p>${label} ${ratio}</p><span class="val">${percent(value)}</span></div>
+    <div class="track"><span style="width:${w}%"></span></div></div>`;
+}
+
+function outcome(ok, message) {
+  const frozen = +slider.value === config.fixed;
+  const lead = frozen ? t('验证阈值','Frozen') : t('试调','What-if');
+  const status = ok ? t('达到模拟标准','Meets target') : t('未达模拟标准','Below target');
+  el('outcome').innerHTML = `<span class="${tint(ok)}">${lead} · ${status}</span><br>${message}`;
+}
+
+function renderPairs() {
+  const items = data.examples;
+  const i = state.vision.i;
+  const item = items[i];
+  const h = el('sample');
+  const shot = (second, caption) => `<figure><div role="img" aria-label="${second?caseNames[item.case]:t('原始服饰图','Reference garment')}" class="picture"
+     style="background-image:url(${PAIRS});background-position:${second?100:0}% ${items.length>1?100*i/(items.length-1):0}%"></div><figcaption>${caption}</figcaption></figure>`;
+  if (!el('casePair')) {
+    h.innerHTML = `<div class="row"><h2>${t('实际测试样例','Test examples')}</h2><div class="points"><button id="prev" aria-label="${t('上一个样例','Previous example')}">←</button><span id="progress"></span><button id="next" aria-label="${t('下一个样例','Next example')}">→</button></div></div>
+      <div class="pair" id="casePair"></div><div id="sampleText"></div>`;
+    for(const [id,step] of [['prev',-1],['next',1]]) el(id).onclick=()=>{
+      state.vision.i=(state.vision.i+step+items.length)%items.length;
+      renderPairs();update();
+    };
+  }
+  text('progress',`${i+1} / ${items.length}`);
+  el('casePair').innerHTML = shot(false,t('原图','Input')+' · #'+item.id)+shot(true, t('编辑后 · 目标底色','Edit · target')+`<i class="swatch" style="background:rgb(${item.requested.join(',')})"></i>`);
+}
+
+function visionLive(cut, row) {
+  const item = data.examples[state.vision.i];
+  const score = item.scores[state.vision.model];
+  const pass = score >= cut;
+  const truth = item.case === 'valid';
+  const result = pass ? (truth?t('正确放行','Correct pass'):t('误放','False pass')) : (truth?t('合格图转人工','Valid edit sent to review'):t('拦截复核','Sent to review'));
+  const why = score < 0 ? t('背景颜色未通过独立检查，直接转人工。','The background failed its separate color check.') :
+    t(`一致性得分 ${fmt(score,5)}，${pass?'达到':'低于'}当前阈值。`,`Pair score ${fmt(score,5)} is ${pass?'at or above':'below'} the cutoff.`);
+  el('sampleText').innerHTML = `<h3>${caseNames[item.case]} · <span class="${tint(pass===truth)}">${result}</span></h3><p>${why}</p>`;
+  const n = data.audit.test;
+  const [valid,swap,damage,color]=row;
+  el('meters').innerHTML = meter(t('合格图通过率','Valid edits accepted'),valid/n)+
+    meter(t('错品误放率','Wrong items missed'),swap/n,'orange')+
+    meter(t('缺损误放率','Damage missed'),damage/n,'orange')+
+    meter(t('错色误放率','Wrong colors missed'),color/n,'orange');
+  const ok = valid/n >= .7 && Math.max(swap,damage,color)/n <= .05;
+  outcome(ok,t(`每类 ${int(n)} 张。${int(n-valid)} 张合格图需复核，${int(swap+damage+color)} 张问题图被放行。`,
+    `${int(n)} per case. ${int(n-valid)} valid edits need review. ${int(swap+damage+color)} flawed edits passed.`));
+}
+
+function renderFlow(model) {
+  const tuning=['frozen','lora'].includes(model);
+  const [first,second]=tuning?['frozen','lora']:['centroid','svm'];
+  const [base,candidate]=[data.models[first],data.models[second]];
+  const bars = (m,label)=>{
+    const {automatic:a,mistakes:bad,review:r,total:n} = m.test;
+    const widths = [a-bad,bad,r];
+    return `<div class="chartRow"><span>${label}</span><strong>${int(r)} ${t('条复核','reviews')}</strong>
+    <div class="stack" role="img" aria-label="${label} · ${widths.join(' / ')}">${widths.map(v=>`<span style="width:${v/n*100}%"></span>`).join('')}</div>
+    <small>${t('分对','Correct')} ${int(a-bad)} · ${t('错分','Wrong')} ${int(bad)}</small></div>`;
+  };
+  const saved = base.test.review-candidate.test.review, extra = candidate.test.mistakes-base.test.mistakes;
+  const note = saved>0 && extra>0 ?
+    t(`${methodNames[second]} 少复核 ${int(saved)} 条，多错分 ${int(extra)} 条。如果处理一次错分的代价超过人工复核的 ${fmt(saved/extra,1)} 倍，${methodNames[first]}方案的估算成本更低。`,
+      `${methodNames[second]} saves ${int(saved)} reviews and makes ${extra} more mistakes. The ${tuning?'frozen encoder':'centroid'} costs less if a mistake costs over ${fmt(saved/extra,1)} reviews.`) :
+    t('对照人工复核和错分数量，根据业务成本选方案。','Compare the manual and error costs before choosing a model.');
+  el('sample').innerHTML = `<div class="row"><h2>${t('人工要接手多少单？','How many manual reviews?')}</h2><span class="fine">${t('固定阈值','Frozen')}</span></div>
+    <div class="key"><span>${dot('var(--mint)')}${t('分对','Correct')}</span><span>${dot('var(--orange)')}${t('错分','Wrong')}</span><span>${dot('#586a73')}${t('人工','Review')}</span></div>
+    <div class="flow">${bars(base,methodNames[first])}${bars(candidate,methodNames[second])}</div>
+    <div id="sampleText"><h3>${t('两种代价一起算','Cost trade-off')}</h3><p>${note}</p></div>`;
+}
+
+function routingLive(row) {
+  const [a,bad]=row;
+  const n = data.audit.test;
+  const precision = a ? (a-bad)/a : null;
+  el('meters').innerHTML=meter(t('自动分流占比','Auto-routed'),a/n,'mint',[a,n])+
+    meter(t('自动分流中的正确率','Accuracy among auto-routed'),precision,'mint',[a-bad,a])+
+    meter(t('转人工比例','Sent to review'),(n-a)/n,'blue',[n-a,n])+
+    meter(t('错分占全部工单','Wrong among all tickets'),bad/n,'orange',[bad,n]);
+  outcome(a>0 && precision>=.95 && a/n>=.30,
+    t(`自动分流 ${int(a)} 条，其中 ${int(bad)} 条分错队列。另有 ${int(n-a)} 条转人工。`,
+      `${int(a)} auto-routed, including ${int(bad)} wrong. ${int(n-a)} are held for review.`));
+}
+
+function update(){
+  const i = +slider.value;
+  const cut = config.grid[i];
+  const pretty = fmt(cut,5);
+  text('cutoff',pretty);
+  el('cutoff').title=String(cut);
+  slider.setAttribute('aria-valuetext',pretty);
+  text('hint',i===config.fixed ? t('验证集选定，保留五位小数','Validation cutoff, rounded') : t('试调不改变原始报告','What-if only'));
+  if(vision)visionLive(cut,config.values[i]);else routingLive(config.values[i]);
+}
+
+function select(model) {
+  state[task].model=model;
+  if(!vision)renderFlow(model);
+  config=lab[task].series[model];
+  for (const b of el('controlHead').querySelectorAll('button')) b.setAttribute('aria-pressed',String(model===b.dataset.method));
+  slider.max=config.grid.length-1;
+  slider.value=config.fixed;
+  update();
+}
+
+function table(headers, rows) {
+  el('table').innerHTML=`<table><thead><tr>${headers.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td ${i?'data-label="'+headers[i]+'"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function note(title,body){return `<section><h3>${title}</h3><p>${body}</p></section>`}
+function fixed(){
+  const names=vision?['cosine','cnn']:Object.keys(data.models);
+  const two=data.models[names[1]].test;
+  const model=t('方法','Method'),cut=t('阈值','Cutoff');
+  if(vision){
+    text('testN', t(`${int(data.audit.test)} 张原图 · 每张 4 种情况`,`${int(data.audit.test)} images · 4 cases each`));
+    table([model,cut,t('合格通过','Valid pass'),t('错品误放','Wrong item'),t('缺损误放','Damage'),t('错色误放','Wrong color')],
+      names.map(m=>[methodNames[m],fmt(data.models[m].cutoff),...classes.map(k=>percent(data.models[m].test.cases[k].rate))]));
+    el('decision').innerHTML=note(t('判定标准','Acceptance criteria'),
+      t('合格图通过率至少 70%，每类问题图误放率不超过 5%。三种错误分开看，避免简单的错色样例掩盖商品被换掉的问题。','At least 70% of valid edits must pass. Each defect type has a 5% false-pass cap so easy color checks cannot mask item substitutions.'))+
+      note(t('上线建议','Release decision'),
+      t(`CNN ${two.pass_gate?'达到':'未达到'}模拟标准，仍放过 ${int(two.cases.substitute.accepted)} 张错品。只建议辅助排序。真实拍摄的纹理、商标和透明材质需要另建盲测集。`,`The CNN ${two.pass_gate?'meets':'misses'} the simulated target but misses ${int(two.cases.substitute.accepted)} substitutions. Use it to prioritize reviews. Test real logos, textures and transparent items separately.`));
+    el('methodBody').innerHTML=`<p>${t('先按原图分组，再构造换背景样本。训练集用 24,000 张服饰图，验证集 5,000 张，测试集 10,000 张。允许小幅位移和亮度变化。错误样本包括同品类替换、局部遮除、底色不符。','Split by source before editing. Train on 24,000 items, validate on 5,000, test on 10,000. Small translations and brightness changes are allowed. Defects include same-class replacements, missing patches and wrong colors.')}</p>
+      <p>${t('未配准的像素余弦和配对 CNN 都用独立的纯色背景规则。先在验证集取满足各类误放上限的最低阈值，再在测试集统计。样例选各情形下第一张符合条件的测试图。','Both unaligned pixel cosine and the pair CNN use a separate flat-color check. Pick the lowest validation cutoff satisfying each defect limit, then measure on test. For each illustrated outcome we take its first matching test ID.')}</p>
+      <p>${t('灰度服饰图与纯色背景是可控的模拟输入。实验没有调用 FLUX，也没有测量真实电商图片可用率。','The inputs are grayscale products on solid backgrounds. No FLUX outputs or commercial acceptance rates were measured.')}</p>`;
+  } else {
+    text('testN',t(`${int(data.audit.test)} 条英文工单 · 77 类`,`${int(data.audit.test)} English requests · 77 intents`));
+    table([model,cut,t('全量准确率','All tickets'),t('自动占比','Coverage'),t('自动正确率','Auto accuracy'),t('错分','Wrong'),t('转人工','Review')],
+      names.map(m=>{const s=data.models[m].test;return [methodNames[m],fmt(data.models[m].cutoff),percent(s.accuracy),percent(s.coverage),percent(s.precision),int(s.mistakes),int(s.review)]}));
+    const ci=two.interval?two.interval.map(percent).join(' – '):'—';
+    el('decision').innerHTML=note(t('判定标准','Acceptance criteria'),t('自动分流正确率至少 95%，同时覆盖至少 30% 的工单。SVM 如果强制给所有工单分类，准确率为 '+percent(two.accuracy)+'。','Target at least 95% accuracy on auto-routed cases and at least 30% coverage. Forced SVM accuracy on all tickets is '+percent(two.accuracy)+'.'))+
+      note(t('上线建议','Release decision'),t(`SVM 自动分流正确率的 95% Wilson 区间为 ${ci}。先给客服推荐队列，并记录改派原因。转账等操作均由人处理。`,`The SVM auto-routing accuracy has a 95% Wilson interval of ${ci}. Start with queue suggestions and log corrections. No financial actions are taken.`));
+    el('methodBody').innerHTML=`<p>${t('规范化工单后从训练侧排除与测试集重合、重复及标签冲突的样本。剩余 7,956 条训练、1,990 条验证。比较词级 TF-IDF 质心与词和字符特征的线性 SVM。','Remove normalized train/test overlaps, duplicates and conflicts from training. Train on 7,956 and validate on 1,990. Compare word TF-IDF centroids against a linear SVM with word and character features.')}</p>
+      <p>${t('用前两名分数差衡量置信程度。它不是概率，各模型的阈值不可直接比较。验证集先满足正确率要求，再最大化覆盖。成本估算只计复核和返工，假定两种方案的单次成本相同。','Route by the gap between the top two scores. Gaps are model-specific and uncalibrated. Maximize validation coverage subject to the accuracy target. The cost model assumes the same unit review and error costs for both methods.')}</p>`;
+    if(data.models.lora){
+      const {frozen,lora}=data.models;
+      const passes=lora.test.pass_gate;
+      const impact = t(
+        '冻结 MiniLM 只训分类头，全量准确率为 '+percent(frozen.test.accuracy)+'。加入 LoRA 后为 '+percent(lora.test.accuracy)+'。其中自动分流的正确率为 '+percent(lora.test.precision)+'，'+(passes?'达到模拟要求，仍须做业务盲测。':'未达要求，暂不替换现有方案。'),
+        'With a frozen MiniLM the full-test accuracy is '+percent(frozen.test.accuracy)+'. With LoRA it is '+percent(lora.test.accuracy)+'. Auto-routed accuracy is '+percent(lora.test.precision)+(passes?'. Verify on real inputs before switching.':'. Below target. Hold the switch.'));
+      el('decision').innerHTML+=note(t('微调值得吗？','Is tuning worth it?'),impact)
+        +note(t('额外训练成本','Extra training work'),t(
+          '分类头有 '+int(frozen.trainable)+' 个可训练参数，LoRA 另加 '+int(lora.trainable-frozen.trainable)+' 个。训练与逐轮验证分别耗时 '+frozen.fit_seconds+' 秒和 '+lora.fit_seconds+' 秒，不含共享特征提取。该时间仅供本次设备比较。',
+          'The head trains '+int(frozen.trainable)+' parameters. LoRA adds '+int(lora.trainable-frozen.trainable)+'. Fit and validation took '+frozen.fit_seconds+'s and '+lora.fit_seconds+'s on this device, excluding shared encoding.'));
+      el('methodBody').innerHTML+='<p>'+t('后续实验使用 MiniLM-L6-v2，比较冻结编码器与在最后两层 Query 和 Value 矩阵加入 rank 8 的 LoRA。两组都训练 6 轮，按验证集宏平均 F1 选版本，复用原测试集。','The follow-up reuses the original test set. Compare a frozen MiniLM-L6-v2 against rank-8 LoRA on query and value in the final two layers. Select by validation macro-F1 over six epochs.')+'</p>';
+    }
+  }
+}
+
+function show(){
+  task=location.hash==='#routing'?'routing':'vision';
+  vision=task==='vision';
+  data=lab[task].data;
+  for(const id of ['vision','routing'])el(id+'Tab').setAttribute('aria-current',id===task?'page':'false');
+  el('controlHead').classList.toggle('four', !vision && data.models.lora !== undefined);
+  text('headline',vision?t('换了背景，商品还是原来那件吗？','Did the edit change the product?'):t('哪些工单该交给人工？','Which tickets need a human?'));
+  document.title=el('headline').textContent+' · Chai';
+  text('summary',vision?t('用公开服饰图模拟换背景。对照原图和编辑图，调高放行阈值，看看能拦住哪些错图，又会让多少合格图转人工。','Compare a synthetic edit with its source. Raise the cutoff to catch more defects and see how many valid edits now need review.'):t('把英文客服请求分到 77 个队列。前两名得分接近时，系统把工单留给人工。试着调整分数差，看看错分和复核量怎么变。','Sort English requests into 77 queues. Close calls go to a person. Try changing the score gap to see how that affects mistakes and workload.'));
+  el('sample').replaceChildren();
+  if(vision)renderPairs();
+  const buttons=(vision?['cosine','cnn']:Object.keys(data.models)).map(m=>`<button type="button" data-method="${m}">${methodNames[m]}</button>`).join('');
+  el('controlHead').innerHTML=`<h2>${t('调整阈值','Try a cutoff')}</h2><div class="choice">${buttons}</div>`;
+  for(const b of el('controlHead').querySelectorAll('button'))b.onclick=()=>select(b.dataset.method);
+  text('thresholdLabel',vision?t('最低一致性得分','Minimum pair score'):t('前两名最低分差','Minimum score gap'));
+  el('method').open=false;
+  select(state[task].model);
+  fixed();
+}
+
+header();
+slider.oninput=update;
+el('reset').onclick=()=>select(state[task].model);
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>

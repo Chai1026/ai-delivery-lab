@@ -1,0 +1,164 @@
+{
+  "seed": 20261229,
+  "device": "cpu",
+  "audit": {
+    "raw_train": 10003,
+    "raw_test": 3080,
+    "test_unique": 3076,
+    "overlap_keys": 25,
+    "duplicate_rows": 30,
+    "overlap_rows": 25,
+    "conflict_rows": 2,
+    "train": 7956,
+    "validation": 1990,
+    "test": 3080,
+    "classes": 77
+  },
+  "features": {
+    "word": 8884,
+    "char": 12557
+  },
+  "elapsed_seconds": 1.52,
+  "models": {
+    "centroid": {
+      "cutoff": 0.07524637513307053,
+      "validation": {
+        "total": 1990,
+        "correct": 1587,
+        "accuracy": 0.797487,
+        "automatic": 1070,
+        "mistakes": 53,
+        "review": 920,
+        "coverage": 0.537688,
+        "precision": 0.950467,
+        "interval": [
+          0.935779,
+          0.961933
+        ],
+        "pass_gate": true,
+        "macro_f1": 0.794793
+      },
+      "test": {
+        "total": 3080,
+        "correct": 2498,
+        "accuracy": 0.811039,
+        "automatic": 1771,
+        "mistakes": 77,
+        "review": 1309,
+        "coverage": 0.575,
+        "precision": 0.956522,
+        "interval": [
+          0.945995,
+          0.965072
+        ],
+        "pass_gate": true,
+        "macro_f1": 0.810928
+      },
+      "confusions": [
+        {
+          "actual": "get_disposable_virtual_card",
+          "predicted": "disposable_card_limits",
+          "count": 5
+        },
+        {
+          "actual": "card_payment_not_recognised",
+          "predicted": "extra_charge_on_statement",
+          "count": 3
+        },
+        {
+          "actual": "disposable_card_limits",
+          "predicted": "get_disposable_virtual_card",
+          "count": 3
+        },
+        {
+          "actual": "fiat_currency_support",
+          "predicted": "exchange_via_app",
+          "count": 2
+        },
+        {
+          "actual": "top_up_by_bank_transfer_charge",
+          "predicted": "transfer_into_account",
+          "count": 2
+        },
+        {
+          "actual": "transfer_not_received_by_recipient",
+          "predicted": "transfer_timing",
+          "count": 2
+        }
+      ]
+    },
+    "svm": {
+      "cutoff": 0.2970653787148424,
+      "validation": {
+        "total": 1990,
+        "correct": 1799,
+        "accuracy": 0.90402,
+        "automatic": 1780,
+        "mistakes": 89,
+        "review": 210,
+        "coverage": 0.894472,
+        "precision": 0.95,
+        "interval": [
+          0.938871,
+          0.959191
+        ],
+        "pass_gate": true,
+        "macro_f1": 0.899608
+      },
+      "test": {
+        "total": 3080,
+        "correct": 2782,
+        "accuracy": 0.903247,
+        "automatic": 2781,
+        "mistakes": 131,
+        "review": 299,
+        "coverage": 0.902922,
+        "precision": 0.952895,
+        "interval": [
+          0.944376,
+          0.960163
+        ],
+        "pass_gate": true,
+        "macro_f1": 0.903226
+      },
+      "confusions": [
+        {
+          "actual": "fiat_currency_support",
+          "predicted": "exchange_via_app",
+          "count": 4
+        },
+        {
+          "actual": "card_arrival",
+          "predicted": "card_delivery_estimate",
+          "count": 3
+        },
+        {
+          "actual": "why_verify_identity",
+          "predicted": "unable_to_verify_identity",
+          "count": 3
+        },
+        {
+          "actual": "why_verify_identity",
+          "predicted": "verify_my_identity",
+          "count": 3
+        },
+        {
+          "actual": "disposable_card_limits",
+          "predicted": "getting_virtual_card",
+          "count": 3
+        },
+        {
+          "actual": "top_up_failed",
+          "predicted": "top_up_reverted",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2"
+  }
+}
