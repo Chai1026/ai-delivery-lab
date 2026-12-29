@@ -1,0 +1,19 @@
+# Local downloads, experiments and environments
+.cache/
+.runs/
+.venv/
+.env*
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.safetensors
+*.pkl
+*.pt
+*.pth
+*.bin
+*.log
+*.zip
+*.gz
+.DS_Store
+.pytest_cache/
+.ruff_cache/
