@@ -1,0 +1,17 @@
+[
+  {
+    "name": "amend-lora.zip",
+    "size": 8063494,
+    "sha256": "4223ec74769e7fd545be7a4874174cbfeee6415f0f497ea4fdf1ae99714a65e4"
+  },
+  {
+    "name": "catalog-lora.zip",
+    "size": 6124980,
+    "sha256": "c1c522fee95026d3e8aedc542f7a6ff4e7bdd470b2bdfe0d644be0f5f0ff2534"
+  },
+  {
+    "name": "search-lora.zip",
+    "size": 739822,
+    "sha256": "3a6c64ab6a39de7e8c5e198677b19adeb93a9cec0ef9e2eb62880216c086c312"
+  }
+]

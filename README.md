@@ -1,74 +1,101 @@
-# AI Delivery Lab · 模型评测与项目决策
+# 投标补遗助手 · 家居商品上架草稿
 
-**换背景后，商品还是原来那件吗？客服系统拿不准时，应该交给谁？** 这两个个人模拟项目用公开数据跑了训练和对照实验，保留了失败样例、阈值选择和复核记录。结果只适用于所列数据与实验条件。
+两项中文模型微调练习，都从一道具体的业务问题开始。工程案例用虚构条款和证明材料，商品案例用公开的家居主图。训练在 Google Colab 的一张 Tesla T4 上完成。这里可以直接看原始输入、模型回答、训练代码和三份 LoRA 权重。
 
-[交付评审单](docs/decision.md) · [实验协议](docs/experiments.md) · [免费 GPU 与数据](docs/cloud.md) · [复跑 Notebook](notebooks/reproduce.ipynb) · [Open in Colab](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/reproduce.ipynb)
+| 想看什么 | 输入和输出 | 在云端试用 |
+| --- | --- | --- |
+| [投标补遗改了哪一条？](docs/tender.md) | 对照条款和补遗，找到受影响的编号，在对应标段检索证明，导出核对清单。 | [打开投标笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/tender.ipynb) |
+| [一张主图能填哪些上架字段？](docs/catalog.md) | 从图片提取类目和色系，拼出建议品名，保留待补信息。 | [打开商品笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/catalog.ipynb) |
 
-**查看交互报告**　[下载项目 ZIP](https://github.com/Chai1026/ai-delivery-lab/archive/refs/heads/main.zip)，解压后用浏览器打开 [reports/review.html](reports/review.html)。可切换中英文、查看真实测试样例、拖动阈值和还原验证集选定的值。报告离线可用，无账号、密钥或服务器依赖。
+**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [下载全部适配器](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0)
 
-## 01　商品图质检
+## 01　投标补遗助手
 
-客户希望只换背景。质检要同时发现错款、商品局部缺失和底色不符。实验从 Fashion-MNIST 取 10,000 张测试原图，每张分别构造一个合格编辑和三类缺陷。**每列分母都是 10,000**。
+桥梁标和道路标各有一条完全相同的验收要求。新补遗只调整桥梁标，还取消了参保证明。另一个标段的投标人问能不能只交合同首页，尚未得到正式答复。
 
-| 方法 | 合格图通过 | 错品误放 | 缺损误放 | 错色误放 |
-| --- | ---: | ---: | ---: | ---: |
-| 像素余弦 | 23.42% | 3.58% | 5.40% | 0.00% |
-| 配对 CNN | 91.78% | 4.03% | 1.41% | 0.00% |
-
-CNN 达到本次模拟验收目标，但比基线多放过 45 张同类替换图。下面的两条裤子就被模型错判为同一件。建议先用模型安排复核顺序，继续由人确认商品身份。错色由独立的像素规则检查。
-
-![同类商品替换被高分放行的实际错例，以及阈值控制器](docs/vision.png)
-
-[样本构造](lab/fixtures.py) · [CNN 训练](lab/vision.py) · [结果与曲线](reports/vision.json) · [逐条分数](reports/vision_scores.csv)
-
-这项研究使用灰度服饰图和纯色背景。实验未调用 FLUX，也未使用任何公司图片或统计真实电商出图可用率。
-
-## 02　工单分流与 LoRA 评审
-
-在 BANKING77 的 3,080 条英文测试工单上比较四种方案。验证集选阈值，自动分流部分的正确率目标为 95%，覆盖目标为 30%。低于阈值的工单留给人工。
-
-| 方法 | 全量准确率 | 自动分流 | 自动部分正确率 | 错分 | 人工复核 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| TF-IDF 质心 | 81.10% | 1,771 | 95.65% | 77 | 1,309 |
-| 线性 SVM | 90.32% | 2,781 | 95.29% | 131 | 299 |
-| 冻结 MiniLM，只训分类头 | 91.40% | 2,801 | 95.18% | 135 | 279 |
-| MiniLM + LoRA | 91.59% | 2,913 | 94.58% | 158 | 167 |
-
-LoRA 让全量分类多答对 6 条，自动分流的正确率却低于验收线。建议暂缓切换，优先试用 SVM 推荐队列、人工确认。它比质心方案少复核 1,010 条，多错分 54 条。一次返工相当于约 18.7 次复核时，两者的估算成本相同。[成本假设与回退条件](docs/decision.md)
-
-![冻结编码器和 LoRA 的复核量、错分与可调整阈值](docs/routing.png)
-
-[基础分类](lab/routing.py) · [低秩微调](lab/lora.py) · [阈值规则](lab/metrics.py) · [模型对照](reports/lora.json) · [各队列统计](reports/queues.csv)
-
-## 在本地复核
-
-下载完整仓库并进入根目录。仅检查报告时只需 Python 3.10 或更新版本，无需额外依赖。脚本从 CSV 独立计算 140,280 个分数对应的阈值和主要指标。
-
-```sh
-python -m lab.check
+```json
+{"N1":["替换","R3"],"N2":["取消","R2"],"N3":["待核","-"]}
 ```
 
-重新训练建议用 Python 3.12。先建立独立环境。以下命令适用于 macOS 和 Linux。在 Windows 下用 `.venv\Scripts\activate` 激活。
+这是 [Qwen 微调后返回的原文](docs/examples/bridge.json)。程序根据编号取回原条款，先按标段过滤材料，再交给微调过的 BGE 排序。第一份候选是附签章、通过意见和验收日期的桥梁竣工验收单。取消项和未答复问题均跳过检索。
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-lora.txt
+**技术取舍**　用监督微调学习动作和编号，减少改写原文的机会。检索模型用相似文书和空白样表作干扰项，通过多正例对比学习区分真正的证明材料。程序检查跨标段引用和多次修改，最终交给编标人核对。
+
+[模拟数据如何生成](bidkit/simulate.py) · [两个训练目标](bidkit/train.py) · [原文关联与复核规则](bidkit/protocol.py) · [完整案例](docs/tender.md)
+
+## 02　家居商品上架草稿
+
+| ![灰色沙发](https://amazon-berkeley-objects.s3.amazonaws.com/images/small/5b/5b1a87ab.jpg) | ![银色灯具](https://amazon-berkeley-objects.s3.amazonaws.com/images/small/ae/ae5244ce.jpg) | ![有多种色调的地毯](https://amazon-berkeley-objects.s3.amazonaws.com/images/small/6c/6c487682.jpg) |
+| :---: | :---: | :---: |
+| [灰色沙发](docs/examples/sofa.json) | [银色灯具](docs/examples/lamp.json) | [米色地毯](docs/examples/rug.json) |
+| 还缺尺寸、材质、货号 | 还缺尺寸、材质、货号 | 档案写灰色，需确认 |
+
+同一张地毯，模型看成米色，商品记录写的是灰色。程序保留两个来源，暂停生成品名。三个结果都来自未用于训练的主图。表内文字为模型建议和后续处理示范。
+
+**技术取舍**　商品名不进提示词，只给模型看图和统一指令。在 Qwen3-VL 的视觉合并层及语言注意力层注入 LoRA，只训练回答部分。程序只接收支持的类目和色系，尺寸、材质和货号由商家提供。
+
+[公开数据处理](catalog/prepare.py) · [视觉层与语言层 LoRA](catalog/vision.py) · [草稿规则](catalog/product.py) · [完整案例与图片署名](docs/catalog.md)
+
+图片 © Amazon.com，来自 [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原始缩略图未改动，图片编号见链接内的记录。感谢[数据集制作团队](NOTICE.md)。
+
+## 下载权重与训练记录
+
+| 底座模型 | 训练输入 | 更新步数 | 可训练参数 | 适配器 | 原始日志 |
+| --- | ---: | ---: | ---: | --- | --- |
+| Qwen2.5-1.5B-Instruct | 2,880 组模拟条款与补遗 | 180 | 2,179,072 | [amend · 8.06 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/amend-lora.zip) | [JSON](docs/training/amend.json) |
+| BAAI/bge-small-zh-v1.5 | 2,400 次模拟查询 | 200 | 196,608 | [search · 0.74 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/search-lora.zip) | [JSON](docs/training/search.json) |
+| Qwen3-VL-2B-Instruct | 1,605 张公开图片，2 轮 | 202 | 1,654,784 | [catalog · 6.12 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/catalog-lora.zip) | [JSON](docs/training/catalog.json) |
+
+每个 ZIP 包含 PEFT 配置、LoRA 的 Safetensors 权重、训练记录及许可。底座从对应官方模型仓库按固定版本加载。下载脚本按 [release.json](release.json) 验证大小和 SHA-256，再逐项核对包内文件。训练日志记录了数据指纹、训练源代码指纹、每段训练损失、GPU 型号、显存占用和版本信息。训练损失只描述优化过程。
+
+<a id="run"></a>
+## 运行与重新训练
+
+**最简单的方式**　在上方打开对应的 Colab 笔记本。选择标准 T4 运行时，确认有可用的免费额度，点“全部运行”。默认为试用已训练模型。要从底座开始训练，选择“重新训练”，在新云端会话执行。可用资源随账号和时段变化，见 [Colab 说明](https://research.google.com/colaboratory/faq.html)。
+
+<details>
+<summary>在有 CUDA GPU 的云主机中运行命令</summary>
+
+使用 Python 3.13 及匹配的 PyTorch CUDA 环境。实训为 PyTorch 2.14.1+cu130、Transformers 5.24.1、PEFT 0.22.0。下载模型前会检查 CUDA。若在自己的机器运行，下载内容会放在该机器上。
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/Chai1026/ai-delivery-lab.git
+cd ai-delivery-lab
+python -m pip install -r requirements.txt
+
+# 投标，两份适配器
+python -m scripts.fetch tender
+python -m bidkit --example first --out runs/first
+
+# 家居，一份适配器和单张公开样图
+python -m scripts.fetch catalog
+python -m scripts.photo sofa
+```
+
+从头训练的命令见[投标训练说明](docs/tender.md)和[视觉训练说明](docs/catalog.md)。训练器不会覆盖已有的输出目录。数据选择和代码可以核对，跨显卡或软件版本重新训练时权重未必逐字节相同。
+
+</details>
+
+<details>
+<summary>无需 GPU，检查训练源、数据生成顺序及业务规则</summary>
+
+在仓库根目录使用标准 Python 库执行以下命令，不访问网络。
+
+```bash
 python -m unittest discover -s tests
-python -m lab.run --device auto
-python -m lab.lora --device auto
-python -m lab.check .runs
-python -m lab.render .runs
+python -m scripts.trace
 ```
 
-- `lab.run` 执行两项基础实验。只做一项可加 `--task vision` 或 `--task routing`。不做 MiniLM 对照时，可只装 [基础依赖](requirements.txt)，跳过 `lab.lora`，使用新的输出目录。
-- `lab.lora` 在相同划分上跑冻结与微调对照。只加载经过哈希校验的 safetensors 文件，训练数据和模型缓存在 `.cache/`。重跑可加 `--offline`。
-- 训练命令默认依次选择 CUDA、MPS、CPU。可指定 `--device cpu`。新结果在 `.runs/`，原始记录在 `reports/`。打开 `.runs/review.html` 即可对照。计算后端和依赖版本不同，结果可能有小幅变化。
+脚本在内存中重建投标样本，核对其摘要和训练记录。视觉部分检查版本、存档指纹配置、训练日志与样本计数。需要核对真实图片索引时，在已经运行 `catalog.prepare` 的云主机加上 `--cache /content/abo`。
 
-## English summary
+</details>
 
-Two simulated delivery reviews with real offline measurements. The image verifier caught most controlled defects but missed 403 of 10,000 same-category swaps. In ticket routing, LoRA improved forced classification while falling short of the selective accuracy target. The [bilingual dashboard](reports/review.html) runs locally after download. Use `python -m lab.check` to audit the fixed results without installing ML packages.
+## 使用边界和许可
 
-## 复现与署名
+这是两个个人模拟项目。没有使用客户文件，也没有接入真实投标或商品发布系统。演示展示具体的输入输出，不能据此保证其他文件或图片的表现。请勿将敏感材料提交到共享运行时。所有结果都要由业务人员确认。
 
-本地使用 PyTorch MPS 与 CPU，云端资源只作为可选复跑入口。代码实现、实验运行和复核使用了 Codex 辅助。两项均为个人练习，没有客户部署或线上业绩。原数据、模型来源和许可见[数据说明](docs/cloud.md)。
+[代码 MIT](LICENSE) · [底座、适配器、数据及工具说明](NOTICE.md) · [Apache 2.0](docs/Apache-2.0.txt)
+
+### English
+
+Two independent Chinese-language fine-tuning projects. One connects bid amendments to their original clauses, then retrieves supporting documents within the correct lot. The other turns a household product photo into a draft listing and flags conflicting merchant fields. The three adapters were trained on a single Colab T4 using synthetic tender data and public ABO images. [Download the adapters](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0) or inspect the [run records](docs/training) and [raw examples](docs/examples). Neither workflow submits or publishes anything.

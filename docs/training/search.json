@@ -1,0 +1,213 @@
+{
+  "task": "search",
+  "base": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "seed": 1026,
+  "device": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3"
+  },
+  "python": "3.13.18",
+  "trainable": 196608,
+  "rank": 16,
+  "alpha": 32,
+  "modules": [
+    "query",
+    "key",
+    "value"
+  ],
+  "learning_rate": 0.0002,
+  "batch": 12,
+  "gradient_accumulation": 1,
+  "steps": 200,
+  "source_sha256": "11414acfde84c83193df574056fa62425ebf53f4f73db988f5b7d5069735027d",
+  "start_utc": "2026-12-30T18:22:13.900820+00:00",
+  "log": [
+    {
+      "step": 1,
+      "span": 1,
+      "loss": 2.135192,
+      "lr": 1.66667e-05,
+      "grad_norm": 2.82465,
+      "seconds": 2.43
+    },
+    {
+      "step": 10,
+      "span": 9,
+      "loss": 2.099318,
+      "lr": 0.0001666667,
+      "grad_norm": 2.89101,
+      "seconds": 4.11
+    },
+    {
+      "step": 20,
+      "span": 10,
+      "loss": 1.471905,
+      "lr": 0.0001993784,
+      "grad_norm": 3.467,
+      "seconds": 6.63
+    },
+    {
+      "step": 30,
+      "span": 10,
+      "loss": 1.173716,
+      "lr": 0.0001963544,
+      "grad_norm": 2.82992,
+      "seconds": 9.34
+    },
+    {
+      "step": 40,
+      "span": 10,
+      "loss": 0.758182,
+      "lr": 0.0001908988,
+      "grad_norm": 3.94834,
+      "seconds": 11.45
+    },
+    {
+      "step": 50,
+      "span": 10,
+      "loss": 0.584482,
+      "lr": 0.0001831654,
+      "grad_norm": 2.2865,
+      "seconds": 13.67
+    },
+    {
+      "step": 60,
+      "span": 10,
+      "loss": 0.494558,
+      "lr": 0.0001733718,
+      "grad_norm": 2.67704,
+      "seconds": 15.99
+    },
+    {
+      "step": 70,
+      "span": 10,
+      "loss": 0.415005,
+      "lr": 0.0001617938,
+      "grad_norm": 6.05966,
+      "seconds": 17.98
+    },
+    {
+      "step": 80,
+      "span": 10,
+      "loss": 0.317409,
+      "lr": 0.0001487574,
+      "grad_norm": 3.19949,
+      "seconds": 20.46
+    },
+    {
+      "step": 90,
+      "span": 10,
+      "loss": 0.36517,
+      "lr": 0.0001346297,
+      "grad_norm": 3.05894,
+      "seconds": 22.85
+    },
+    {
+      "step": 100,
+      "span": 10,
+      "loss": 0.236053,
+      "lr": 0.0001198085,
+      "grad_norm": 0.53989,
+      "seconds": 24.71
+    },
+    {
+      "step": 110,
+      "span": 10,
+      "loss": 0.369053,
+      "lr": 0.0001047111,
+      "grad_norm": 4.75392,
+      "seconds": 26.6
+    },
+    {
+      "step": 120,
+      "span": 10,
+      "loss": 0.305906,
+      "lr": 8.97626e-05,
+      "grad_norm": 3.995,
+      "seconds": 28.41
+    },
+    {
+      "step": 130,
+      "span": 10,
+      "loss": 0.181059,
+      "lr": 7.5384e-05,
+      "grad_norm": 2.74595,
+      "seconds": 30.23
+    },
+    {
+      "step": 140,
+      "span": 10,
+      "loss": 0.221398,
+      "lr": 6.198e-05,
+      "grad_norm": 2.79548,
+      "seconds": 32.01
+    },
+    {
+      "step": 150,
+      "span": 10,
+      "loss": 0.164277,
+      "lr": 4.99282e-05,
+      "grad_norm": 2.41053,
+      "seconds": 34.55
+    },
+    {
+      "step": 160,
+      "span": 10,
+      "loss": 0.119333,
+      "lr": 3.95679e-05,
+      "grad_norm": 1.68257,
+      "seconds": 36.36
+    },
+    {
+      "step": 170,
+      "span": 10,
+      "loss": 0.203273,
+      "lr": 3.11907e-05,
+      "grad_norm": 0.84906,
+      "seconds": 37.98
+    },
+    {
+      "step": 180,
+      "span": 10,
+      "loss": 0.139561,
+      "lr": 2.50327e-05,
+      "grad_norm": 2.31821,
+      "seconds": 39.64
+    },
+    {
+      "step": 190,
+      "span": 10,
+      "loss": 0.194619,
+      "lr": 2.12671e-05,
+      "grad_norm": 4.79998,
+      "seconds": 41.13
+    },
+    {
+      "step": 200,
+      "span": 10,
+      "loss": 0.167711,
+      "lr": 2e-05,
+      "grad_norm": 3.50397,
+      "seconds": 42.67
+    }
+  ],
+  "examples": 2400,
+  "training_stream_sha256": "2528c510446515b0900e9c40b6d965f22499ca5b42c60e992f7c8bc81ee616be",
+  "peak_allocated_mib": 368.1,
+  "skipped_overflows": 0,
+  "finished_utc": "2026-12-30T18:22:56.571951+00:00",
+  "tensors": 24,
+  "changed_projections": 12,
+  "lora_B_l2": 1.475182,
+  "files": {
+    "adapter_model.safetensors": "c4b17d91285b2a4a2c0ef99a1e21d729e92f0dbeccf55ccc302829b58b43651c",
+    "adapter_config.json": "340745d3fb08aaaf4ae31fd8b89314e1792bbf51b8a7d83c88bd45a1a03c42a8"
+  }
+}

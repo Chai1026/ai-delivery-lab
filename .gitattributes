@@ -1,0 +1,7 @@
+# The published run records and recipe fingerprints cover exact UTF-8 bytes.
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
