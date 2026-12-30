@@ -1,0 +1,198 @@
+{
+  "task": "amend",
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 1026,
+  "device": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3"
+  },
+  "python": "3.13.18",
+  "trainable": 2179072,
+  "rank": 8,
+  "alpha": 16,
+  "modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "learning_rate": 0.0002,
+  "batch": 4,
+  "gradient_accumulation": 4,
+  "steps": 180,
+  "source_sha256": "11414acfde84c83193df574056fa62425ebf53f4f73db988f5b7d5069735027d",
+  "start_utc": "2026-12-30T18:54:40.491781+00:00",
+  "log": [
+    {
+      "step": 1,
+      "span": 1,
+      "loss": 1.10234,
+      "lr": 1.81818e-05,
+      "grad_norm": 5.59983,
+      "seconds": 4.93
+    },
+    {
+      "step": 10,
+      "span": 9,
+      "loss": 0.654115,
+      "lr": 0.0001818182,
+      "grad_norm": 1.34747,
+      "seconds": 33.87
+    },
+    {
+      "step": 20,
+      "span": 10,
+      "loss": 0.215349,
+      "lr": 0.0001989948,
+      "grad_norm": 0.82255,
+      "seconds": 67.67
+    },
+    {
+      "step": 30,
+      "span": 10,
+      "loss": 0.15057,
+      "lr": 0.0001949495,
+      "grad_norm": 0.77826,
+      "seconds": 101.43
+    },
+    {
+      "step": 40,
+      "span": 10,
+      "loss": 0.099847,
+      "lr": 0.0001879423,
+      "grad_norm": 0.8629,
+      "seconds": 136.06
+    },
+    {
+      "step": 50,
+      "span": 10,
+      "loss": 0.082357,
+      "lr": 0.0001782175,
+      "grad_norm": 0.81873,
+      "seconds": 171.26
+    },
+    {
+      "step": 60,
+      "span": 10,
+      "loss": 0.057445,
+      "lr": 0.0001661141,
+      "grad_norm": 1.43939,
+      "seconds": 207.22
+    },
+    {
+      "step": 70,
+      "span": 10,
+      "loss": 0.049236,
+      "lr": 0.0001520542,
+      "grad_norm": 0.86756,
+      "seconds": 243.65
+    },
+    {
+      "step": 80,
+      "span": 10,
+      "loss": 0.044267,
+      "lr": 0.000136528,
+      "grad_norm": 0.89964,
+      "seconds": 280.41
+    },
+    {
+      "step": 90,
+      "span": 10,
+      "loss": 0.047341,
+      "lr": 0.0001200768,
+      "grad_norm": 0.45871,
+      "seconds": 317.28
+    },
+    {
+      "step": 100,
+      "span": 10,
+      "loss": 0.040003,
+      "lr": 0.0001032743,
+      "grad_norm": 0.70891,
+      "seconds": 354.09
+    },
+    {
+      "step": 110,
+      "span": 10,
+      "loss": 0.030218,
+      "lr": 8.67063e-05,
+      "grad_norm": 0.75329,
+      "seconds": 391.47
+    },
+    {
+      "step": 120,
+      "span": 10,
+      "loss": 0.03734,
+      "lr": 7.09505e-05,
+      "grad_norm": 0.40459,
+      "seconds": 428.01
+    },
+    {
+      "step": 130,
+      "span": 10,
+      "loss": 0.03334,
+      "lr": 5.65562e-05,
+      "grad_norm": 0.95065,
+      "seconds": 464.66
+    },
+    {
+      "step": 140,
+      "span": 10,
+      "loss": 0.026995,
+      "lr": 4.40253e-05,
+      "grad_norm": 1.0785,
+      "seconds": 502.34
+    },
+    {
+      "step": 150,
+      "span": 10,
+      "loss": 0.028069,
+      "lr": 3.37948e-05,
+      "grad_norm": 0.61408,
+      "seconds": 539.9
+    },
+    {
+      "step": 160,
+      "span": 10,
+      "loss": 0.018916,
+      "lr": 2.62214e-05,
+      "grad_norm": 0.59622,
+      "seconds": 577.2
+    },
+    {
+      "step": 170,
+      "span": 10,
+      "loss": 0.029419,
+      "lr": 2.1569e-05,
+      "grad_norm": 0.43564,
+      "seconds": 614.69
+    },
+    {
+      "step": 180,
+      "span": 10,
+      "loss": 0.024712,
+      "lr": 2e-05,
+      "grad_norm": 1.11322,
+      "seconds": 651.99
+    }
+  ],
+  "examples": 2880,
+  "training_stream_sha256": "f1fa13d666be27cf3e313692094c98549cb3425ceeb0d7e7fbb2eda6c82db4b5",
+  "peak_allocated_mib": 3566.4,
+  "skipped_overflows": 0,
+  "finished_utc": "2026-12-30T19:05:32.481841+00:00",
+  "tensors": 224,
+  "changed_projections": 112,
+  "lora_B_l2": 2.128513,
+  "files": {
+    "adapter_model.safetensors": "3a253926cfccb5fa5ba369a62f8add36062eaba3f951eeb29c22b0688d97f274",
+    "adapter_config.json": "7aa82eb27818e096e8807b40e14bb8a52192cfc8853eaef3bc1c40c0d64a6357"
+  }
+}

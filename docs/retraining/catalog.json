@@ -1,0 +1,281 @@
+{
+  "task": "catalog",
+  "base": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "seed": 1026,
+  "device": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3",
+    "pillow": "13.0.0"
+  },
+  "python": "3.13.18",
+  "trainable": 1654784,
+  "rank": 8,
+  "alpha": 16,
+  "modules": "model\\.(?:language_model\\.layers\\.\\d+\\.self_attn\\.(?:q_proj|v_proj)|visual\\.merger\\.linear_fc2)",
+  "learning_rate": 8e-05,
+  "batch": 4,
+  "gradient_accumulation": 4,
+  "epochs_planned": 2,
+  "steps": 202,
+  "source_sha256": "9ccf50f13cbe3497771a7801c533278c1f34db16d37bfcf1c281f11fdfec3aff",
+  "archives": {
+    "abo-listings.tar": "b7f7ceacb328fa5ab6e143b88e1f948443a877cfc95b67ff09c8ebabd50644e3",
+    "abo-images-small.tar": "b766c6585c0f882bc64b2315171a0f81c020fc2f46204b2781075198367a01a8"
+  },
+  "index_sha256": "26d8e3e4d4ba1b173591c1264137b5ff0db6583af4d33be159727cf65f4e8a4a",
+  "selected": 1605,
+  "reserved": 215,
+  "classes": {
+    "桌子": 221,
+    "地毯": 257,
+    "椅子": 260,
+    "脚凳": 121,
+    "沙发": 260,
+    "枕垫": 122,
+    "坐凳": 143,
+    "灯具": 95,
+    "花盆": 49,
+    "柜架": 77
+  },
+  "colors": {
+    "棕色": 292,
+    "米色": 289,
+    "蓝色": 250,
+    "白色": 78,
+    "金色": 30,
+    "银色": 32,
+    "灰色": 283,
+    "黑色": 223,
+    "红色": 61,
+    "绿色": 67
+  },
+  "start_utc": "2026-12-30T19:08:20.319338+00:00",
+  "log": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "span": 1,
+      "loss": 1.116921,
+      "lr": 6.6667e-06,
+      "grad_norm": 4.87296,
+      "seconds": 5.32
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "span": 9,
+      "loss": 1.040627,
+      "lr": 6.66667e-05,
+      "grad_norm": 3.4888,
+      "seconds": 26.04
+    },
+    {
+      "step": 20,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.555763,
+      "lr": 7.97566e-05,
+      "grad_norm": 1.38665,
+      "seconds": 48.92
+    },
+    {
+      "step": 30,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.239467,
+      "lr": 7.85722e-05,
+      "grad_norm": 0.67145,
+      "seconds": 72.29
+    },
+    {
+      "step": 40,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.136936,
+      "lr": 7.64349e-05,
+      "grad_norm": 0.632,
+      "seconds": 95.73
+    },
+    {
+      "step": 50,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.140926,
+      "lr": 7.34034e-05,
+      "grad_norm": 0.81302,
+      "seconds": 119.4
+    },
+    {
+      "step": 60,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.13458,
+      "lr": 6.95614e-05,
+      "grad_norm": 0.49847,
+      "seconds": 143.18
+    },
+    {
+      "step": 70,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.100376,
+      "lr": 6.50148e-05,
+      "grad_norm": 0.71108,
+      "seconds": 167.29
+    },
+    {
+      "step": 80,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.111876,
+      "lr": 5.98888e-05,
+      "grad_norm": 0.43112,
+      "seconds": 191.38
+    },
+    {
+      "step": 90,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.098614,
+      "lr": 5.43249e-05,
+      "grad_norm": 0.43485,
+      "seconds": 215.7
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "span": 10,
+      "loss": 0.1261,
+      "lr": 4.84764e-05,
+      "grad_norm": 0.37513,
+      "seconds": 240.06
+    },
+    {
+      "step": 101,
+      "epoch": 1,
+      "span": 1,
+      "loss": 0.112535,
+      "lr": 4.7882e-05,
+      "grad_norm": 0.74036,
+      "seconds": 241.36
+    },
+    {
+      "step": 110,
+      "epoch": 2,
+      "span": 9,
+      "loss": 0.101152,
+      "lr": 4.25044e-05,
+      "grad_norm": 0.30939,
+      "seconds": 263.4
+    },
+    {
+      "step": 120,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.117993,
+      "lr": 3.65737e-05,
+      "grad_norm": 0.94045,
+      "seconds": 287.94
+    },
+    {
+      "step": 130,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.10504,
+      "lr": 3.08477e-05,
+      "grad_norm": 0.36228,
+      "seconds": 312.89
+    },
+    {
+      "step": 140,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.110168,
+      "lr": 2.54843e-05,
+      "grad_norm": 0.60869,
+      "seconds": 337.47
+    },
+    {
+      "step": 150,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.10703,
+      "lr": 2.06312e-05,
+      "grad_norm": 0.33322,
+      "seconds": 362.6
+    },
+    {
+      "step": 160,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.106208,
+      "lr": 1.64224e-05,
+      "grad_norm": 0.5038,
+      "seconds": 387.47
+    },
+    {
+      "step": 170,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.103044,
+      "lr": 1.29738e-05,
+      "grad_norm": 0.3754,
+      "seconds": 411.95
+    },
+    {
+      "step": 180,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.08933,
+      "lr": 1.03804e-05,
+      "grad_norm": 0.61457,
+      "seconds": 436.72
+    },
+    {
+      "step": 190,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.102395,
+      "lr": 8.7138e-06,
+      "grad_norm": 0.71073,
+      "seconds": 461.57
+    },
+    {
+      "step": 200,
+      "epoch": 2,
+      "span": 10,
+      "loss": 0.099946,
+      "lr": 8.0199e-06,
+      "grad_norm": 0.27402,
+      "seconds": 486.47
+    },
+    {
+      "step": 202,
+      "epoch": 2,
+      "span": 2,
+      "loss": 0.09599,
+      "lr": 8e-06,
+      "grad_norm": 0.86561,
+      "seconds": 489.92
+    }
+  ],
+  "unique_images": 1605,
+  "examples": 3210,
+  "skipped_overflows": 0,
+  "peak_allocated_mib": 4300.6,
+  "finished_utc": "2026-12-30T19:16:30.236020+00:00",
+  "tensors": 114,
+  "changed_projections": 57,
+  "lora_B_l2": 1.204228,
+  "files": {
+    "adapter_model.safetensors": "ade7ae60149ae1e5151a8945c9dc4622f21907039ca9647f160252f5f371a891",
+    "adapter_config.json": "f728bdf5fb2c83ff5100bb856518d31d06606eac3850f912dae55d5772334e7b"
+  }
+}

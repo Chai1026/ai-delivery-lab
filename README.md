@@ -7,7 +7,9 @@
 | [投标补遗改了哪一条？](docs/tender.md) | 对照条款和补遗，找到受影响的编号，在对应标段检索证明，导出核对清单。 | [打开投标笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/tender.ipynb) |
 | [一张主图能填哪些上架字段？](docs/catalog.md) | 从图片提取类目和色系，拼出建议品名，保留待补信息。 | [打开商品笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/catalog.ipynb) |
 
-**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [下载全部适配器](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0)
+**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [下载适配器](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0)
+
+**想核对训练过程**　[首轮训练日志](docs/training) · [用公开笔记本重新训练的记录](docs/retraining/README.md)
 
 ## 01　投标补遗助手
 
@@ -72,7 +74,7 @@ python -m scripts.fetch catalog
 python -m scripts.photo sofa
 ```
 
-从头训练的命令见[投标训练说明](docs/tender.md)和[视觉训练说明](docs/catalog.md)。训练器不会覆盖已有的输出目录。数据选择和代码可以核对，跨显卡或软件版本重新训练时权重未必逐字节相同。
+从头训练的命令见[投标训练说明](docs/tender.md)和[视觉训练说明](docs/catalog.md)。训练器不会覆盖已有的输出目录。数据选择和代码可以核对。即使使用同一张显卡，从头重训的权重也未必逐字节相同。
 
 </details>
 
