@@ -1,13 +1,14 @@
-# 投标补遗助手 · 家居商品上架草稿
+# 投标补遗助手 · 家居商品上架草稿 · 伏笔续写
 
-两项中文模型微调练习，都从一道具体的业务问题开始。工程案例用虚构条款和证明材料，商品案例用公开的家居主图。训练在 Google Colab 的一张 Tesla T4 上完成。这里可以直接看原始输入、模型回答、训练代码和三份 LoRA 权重。
+三个中文模型微调项目，分别处理文件、图片和故事续写。一个需要找到原条款，一个需要在信息冲突时留空，还有一个要让指定台词出现在故事里。四份 LoRA 适配器均在 Google Colab 的单张 Tesla T4 上训练。这里可以直接看原始输入、模型回答、训练代码与日志。
 
 | 想看什么 | 输入和输出 | 在云端试用 |
 | --- | --- | --- |
 | [投标补遗改了哪一条？](docs/tender.md) | 对照条款和补遗，找到受影响的编号，在对应标段检索证明，导出核对清单。 | [打开投标笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/tender.ipynb) |
 | [一张主图能填哪些上架字段？](docs/catalog.md) | 从图片提取类目和色系，拼出建议品名，保留待补信息。 | [打开商品笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/catalog.ipynb) |
+| [人物为什么会说这句话？](docs/fiction.md) | 给一个开头和一句台词，试写一段白话小说。可以续写下一段，也可以换一句话重写末段。 | [打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) |
 
-**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [下载适配器](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0)
+**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [24 组小说续写](docs/examples/drafts.json) · [全部发布版本](https://github.com/Chai1026/ai-delivery-lab/releases)
 
 **想核对训练过程**　[首轮训练日志](docs/training) · [用公开笔记本重新训练的记录](docs/retraining/README.md)
 
@@ -40,6 +41,18 @@
 
 图片 © Amazon.com，来自 [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。原始缩略图未改动，图片编号见链接内的记录。感谢[数据集制作团队](NOTICE.md)。
 
+## 03　伏笔续写
+
+渡口有位青衣妇人，提着空鸟笼，明明只有一个人，却付了两个人的船钱。给模型同样的开头，第一次要人物说“回来的那个人不走水路。”第二次换成“这回换我来撑船。”两段会怎样发展？
+
+[在 Colab 动手写](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [阅读原文和局限](docs/fiction.md) · [写作模式 48 份稿件](docs/examples/drafts.json) · [初始设置 48 份稿件](docs/examples/fiction.json)
+
+**技术取舍**　从五部清代白话小说抽取 2,048 段，每段找到一句已在原文中的台词，连同前文交给 Qwen3-4B，训练它写出台词前后的完整场景。单独留出《九命奇冤》的 128 段，核对时另算扣除已知台词和结束符的损失。24 道原创题在两套设置下各写一次，保留偏题和重复的例子。
+
+[语料来源](fiction/MODEL_CARD.md) · [选段与去重](fiction/corpus.py) · [训练](fiction/train.py) · [写作与改稿](fiction/workshop.py) · [写作设置](docs/fiction-writing.json) · [初始对照](docs/fiction-comparison.json)
+
+初始试写出现过整段循环问答。默认笔记本降低 LoRA 强度，在新续文里限制重复，保留原设置供读者核对。写作时还须留意人物关系、年代和动作能否前后衔接。
+
 ## 下载权重与训练记录
 
 | 底座模型 | 训练输入 | 更新步数 | 可训练参数 | 适配器 | 原始日志 |
@@ -47,8 +60,9 @@
 | Qwen2.5-1.5B-Instruct | 2,880 组模拟条款与补遗 | 180 | 2,179,072 | [amend · 8.06 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/amend-lora.zip) | [JSON](docs/training/amend.json) |
 | BAAI/bge-small-zh-v1.5 | 2,400 次模拟查询 | 200 | 196,608 | [search · 0.74 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/search-lora.zip) | [JSON](docs/training/search.json) |
 | Qwen3-VL-2B-Instruct | 1,605 张公开图片，2 轮 | 202 | 1,654,784 | [catalog · 6.12 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.0.0/catalog-lora.zip) | [JSON](docs/training/catalog.json) |
+| Qwen3-4B-Instruct-2507 | 2,048 段白话小说 | 256 | 5,898,240 | [fiction · 21.86 MB](https://github.com/Chai1026/ai-delivery-lab/releases/download/v1.1.0/fiction-lora.zip) | [JSON](docs/training/fiction.json) |
 
-每个 ZIP 包含 PEFT 配置、LoRA 的 Safetensors 权重、训练记录及许可。底座从对应官方模型仓库按固定版本加载。下载脚本按 [release.json](release.json) 验证大小和 SHA-256，再逐项核对包内文件。训练日志记录了数据指纹、训练源代码指纹、每段训练损失、GPU 型号、显存占用和版本信息。训练损失只描述优化过程。
+每个 ZIP 包含 PEFT 配置、LoRA 的 Safetensors 权重、训练记录及许可。底座从对应官方模型仓库按固定版本加载。下载脚本按 [v1.0.0 投标和家居清单](release.json) 或 [v1.1.0 小说清单](fiction/release.json) 验证大小和 SHA-256，再逐项核对包内文件。训练日志记录了数据指纹、训练源代码指纹、每段训练损失、GPU 型号、显存占用和版本信息。训练损失只描述优化过程。
 
 <a id="run"></a>
 ## 运行与重新训练
@@ -61,7 +75,7 @@
 使用 Python 3.13 及匹配的 PyTorch CUDA 环境。实训为 PyTorch 2.14.1+cu130、Transformers 5.24.1、PEFT 0.22.0。下载模型前会检查 CUDA。若在自己的机器运行，下载内容会放在该机器上。
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/Chai1026/ai-delivery-lab.git
+git clone --branch v1.1.0 --depth 1 https://github.com/Chai1026/ai-delivery-lab.git
 cd ai-delivery-lab
 python -m pip install -r requirements.txt
 
@@ -72,9 +86,14 @@ python -m bidkit --example first --out runs/first
 # 家居，一份适配器和单张公开样图
 python -m scripts.fetch catalog
 python -m scripts.photo sofa
+
+# 小说，一份适配器。默认不下载小说原文
+python -m pip install -r fiction/requirements.txt
+python -m fiction.bundle fetch
+python -m fiction --example ferry --compare
 ```
 
-从头训练的命令见[投标训练说明](docs/tender.md)和[视觉训练说明](docs/catalog.md)。训练器不会覆盖已有的输出目录。数据选择和代码可以核对。即使使用同一张显卡，从头重训的权重也未必逐字节相同。
+从头训练的命令见[投标训练说明](docs/tender.md)、[视觉训练说明](docs/catalog.md)和[小说训练说明](docs/fiction.md)。训练器不会覆盖已有的输出目录。数据选择和代码可以核对。即使使用同一张显卡，从头重训的权重也未必逐字节相同。
 
 </details>
 
@@ -86,18 +105,19 @@ python -m scripts.photo sofa
 ```bash
 python -m unittest discover -s tests
 python -m scripts.trace
+python notebooks/build_fiction.py --check
 ```
 
-脚本在内存中重建投标样本，核对其摘要和训练记录。视觉部分检查版本、存档指纹配置、训练日志与样本计数。需要核对真实图片索引时，在已经运行 `catalog.prepare` 的云主机加上 `--cache /content/abo`。
+小说测试复核题目、对照输出、每项计数、版本指纹和笔记本。脚本在内存中重建投标样本，核对其摘要和训练记录。视觉部分检查版本、存档指纹配置、训练日志与样本计数。需要核对真实图片索引时，在已经运行 `catalog.prepare` 的云主机加上 `--cache /content/abo`。
 
 </details>
 
 ## 使用边界和许可
 
-这是两个个人模拟项目。没有使用客户文件，也没有接入真实投标或商品发布系统。演示展示具体的输入输出，不能据此保证其他文件或图片的表现。请勿将敏感材料提交到共享运行时。所有结果都要由业务人员确认。
+三个项目都是在 Codex 协助下完成的个人练习。没有使用客户文件，也没有接入真实投标或商品发布系统。演示展示具体的输入输出，不能据此保证其他输入的表现。请勿将敏感材料提交到共享运行时。业务建议需由经办人确认。小说可能偏题、重复或保留年代偏见，发表前请仔细审读。
 
 [代码 MIT](LICENSE) · [底座、适配器、数据及工具说明](NOTICE.md) · [Apache 2.0](docs/Apache-2.0.txt)
 
 ### English
 
-Two independent Chinese-language fine-tuning projects. One connects bid amendments to their original clauses, then retrieves supporting documents within the correct lot. The other turns a household product photo into a draft listing and flags conflicting merchant fields. The three adapters were trained on a single Colab T4 using synthetic tender data and public ABO images. [Download the adapters](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.0.0) or inspect the [run records](docs/training) and [raw examples](docs/examples). Neither workflow submits or publishes anything.
+Three personal projects cover bid amendments, draft product listings and Chinese fiction writing. All four LoRA adapters were trained on a single Colab T4 per run. The inputs come from simulated tender data, public ABO photographs and historical Chinese novels. Start with [the fiction notebook](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb), [all releases](https://github.com/Chai1026/ai-delivery-lab/releases), [run records](docs/training) or [raw examples](docs/examples). Review all suggestions before use.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 24138, "title": "官场现形记", "author": "李伯元", "credit": "Liu Meng-Tien",
+    "repo": "GITenberg/-----_24138", "revision": "2d7d263ff1b2f3ec4a7e9dbfbb35a67ea4e53f74",
+    "size": 2001202, "sha256": "6f39d8e90481a172a26e9e816cba2b44e40ed8abd3a92f0c9e01c9bd173b291f", "split": "train"
+  },
+  {
+    "id": 25124, "title": "老残游记", "author": "刘鹗", "credit": "Yan Jyun Jhu",
+    "repo": "GITenberg/----_25124", "revision": "f73da5c7b772f8873efc4ca1c4916c5009cd5ae2",
+    "size": 355236, "sha256": "273f4cbaecb4c4d396ecec7103b4761e62bde0c0f368185a1697c1880cfe9cf7", "split": "train"
+  },
+  {
+    "id": 24032, "title": "儒林外史", "author": "吴敬梓", "credit": "Hoi Man Man",
+    "repo": "GITenberg/----_24032", "revision": "3662849c840fa0e4d8d584597de0368c644a6530",
+    "size": 853621, "sha256": "2e3fc99cca1f12cae0b20197e0a96a644eca8176eeacc056faa6367c1bf01d40", "split": "train"
+  },
+  {
+    "id": 25327, "title": "儿女英雄传", "author": "文康", "credit": "Yow Rong Chen",
+    "repo": "GITenberg/-----_25327", "revision": "488f18dc8a3678dd5167869f97f13f0314f0fde5",
+    "size": 1688653, "sha256": "b38b374cf871df5f424228461e88e8adb1661c5961c16912a033dd086eb2b46d", "split": "train"
+  },
+  {
+    "id": 25379, "title": "文明小史", "author": "李伯元", "credit": "Sandy Chen",
+    "repo": "GITenberg/----_25379", "revision": "58093292f5ca3cfc24f3e3611b99b42f5ab11848",
+    "size": 903343, "sha256": "82944081806c08dec04e883a5cd220c47441b960cb9dd36e7b143f8c6d621496", "split": "train"
+  },
+  {
+    "id": 25402, "title": "九命奇冤", "author": "吴趼人", "credit": "Joana Leong",
+    "repo": "GITenberg/----_25402", "revision": "66df8e3aff1132e2b84297a1e7d44fcb57fe37f6",
+    "size": 395295, "sha256": "6f4240941f8abe59a88e7f9dc1d92aca081441afd43f5c3808ef3a1f7455a9a6", "split": "test"
+  }
+]

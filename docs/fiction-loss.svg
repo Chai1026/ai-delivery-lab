@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-labelledby="title desc">
+<title id="title">Qwen3-4B · Training cross-entropy</title>
+<desc id="desc">Mean loss for each recorded interval from update 1 to 256. First step 4.3304. Last eight steps 3.0365.</desc>
+<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bbf28f" stop-opacity=".18"/><stop offset="1" stop-color="#bbf28f" stop-opacity=".01"/></linearGradient></defs>
+<rect width="920" height="370" rx="18" fill="#101b24"/>
+<g font-family="system-ui, sans-serif" fill="#cfdae2" font-size="14">
+<text x="28" y="38" font-size="19" font-weight="600" fill="#fafbfa">Training cross-entropy</text>
+<text x="889" text-anchor="end" y="37" fill="#c5d0d8">Qwen3-4B  ·  LoRA  ·  Tesla T4</text>
+<path d="M72 302.0H834" stroke="#334451"/><text x="55" y="307.0" text-anchor="end">2.8</text>
+<path d="M72 252.7H834" stroke="#334451"/><text x="55" y="257.7" text-anchor="end">3.2</text>
+<path d="M72 203.3H834" stroke="#334451"/><text x="55" y="208.3" text-anchor="end">3.6</text>
+<path d="M72 154.0H834" stroke="#334451"/><text x="55" y="159.0" text-anchor="end">4.0</text>
+<path d="M72 104.7H834" stroke="#334451"/><text x="55" y="109.7" text-anchor="end">4.4</text>
+<text x="72.0" y="325" text-anchor="middle">1</text>
+<text x="164.6" y="325" text-anchor="middle">32</text>
+<text x="260.3" y="325" text-anchor="middle">64</text>
+<text x="355.9" y="325" text-anchor="middle">96</text>
+<text x="451.5" y="325" text-anchor="middle">128</text>
+<text x="547.1" y="325" text-anchor="middle">160</text>
+<text x="642.8" y="325" text-anchor="middle">192</text>
+<text x="738.4" y="325" text-anchor="middle">224</text>
+<text x="834.0" y="325" text-anchor="middle">256</text>
+<text x="453" y="354" fill="#b7c4cf" text-anchor="middle">Optimizer update</text>
+<path d="M72.00 113.25 L92.92 90.77 L116.82 184.11 L140.73 246.83 L164.64 261.58 L188.54 260.58 L212.45 269.74 L236.35 264.94 L260.26 271.10 L284.16 265.68 L308.07 272.29 L331.98 265.19 L355.88 261.70 L379.79 263.67 L403.69 264.72 L427.60 264.93 L451.51 273.31 L475.41 263.75 L499.32 262.45 L523.22 264.11 L547.13 259.82 L571.04 263.12 L594.94 268.46 L618.85 271.52 L642.75 280.15 L666.66 261.82 L690.56 288.66 L714.47 263.37 L738.38 271.84 L762.28 266.69 L786.19 261.89 L810.09 263.22 L834.00 272.83 V302 H72 Z" fill="url(#fill)"/><path d="M72.00 113.25 L92.92 90.77 L116.82 184.11 L140.73 246.83 L164.64 261.58 L188.54 260.58 L212.45 269.74 L236.35 264.94 L260.26 271.10 L284.16 265.68 L308.07 272.29 L331.98 265.19 L355.88 261.70 L379.79 263.67 L403.69 264.72 L427.60 264.93 L451.51 273.31 L475.41 263.75 L499.32 262.45 L523.22 264.11 L547.13 259.82 L571.04 263.12 L594.94 268.46 L618.85 271.52 L642.75 280.15 L666.66 261.82 L690.56 288.66 L714.47 263.37 L738.38 271.84 L762.28 266.69 L786.19 261.89 L810.09 263.22 L834.00 272.83" fill="none" stroke="#c6fa93" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="72.00" cy="113.25" r="4.4" fill="#c6fa93"><title>Step 1 · 4.330390</title></circle>
+<circle cx="92.92" cy="90.77" r="2.6" fill="#c6fa93"><title>Step 8 · 4.512684</title></circle>
+<circle cx="116.82" cy="184.11" r="2.6" fill="#c6fa93"><title>Step 16 · 3.755857</title></circle>
+<circle cx="140.73" cy="246.83" r="2.6" fill="#c6fa93"><title>Step 24 · 3.247353</title></circle>
+<circle cx="164.64" cy="261.58" r="2.6" fill="#c6fa93"><title>Step 32 · 3.127755</title></circle>
+<circle cx="188.54" cy="260.58" r="2.6" fill="#c6fa93"><title>Step 40 · 3.135876</title></circle>
+<circle cx="212.45" cy="269.74" r="2.6" fill="#c6fa93"><title>Step 48 · 3.061572</title></circle>
+<circle cx="236.35" cy="264.94" r="2.6" fill="#c6fa93"><title>Step 56 · 3.100471</title></circle>
+<circle cx="260.26" cy="271.10" r="2.6" fill="#c6fa93"><title>Step 64 · 3.050518</title></circle>
+<circle cx="284.16" cy="265.68" r="2.6" fill="#c6fa93"><title>Step 72 · 3.094514</title></circle>
+<circle cx="308.07" cy="272.29" r="2.6" fill="#c6fa93"><title>Step 80 · 3.040892</title></circle>
+<circle cx="331.98" cy="265.19" r="2.6" fill="#c6fa93"><title>Step 88 · 3.098467</title></circle>
+<circle cx="355.88" cy="261.70" r="2.6" fill="#c6fa93"><title>Step 96 · 3.126749</title></circle>
+<circle cx="379.79" cy="263.67" r="2.6" fill="#c6fa93"><title>Step 104 · 3.110809</title></circle>
+<circle cx="403.69" cy="264.72" r="2.6" fill="#c6fa93"><title>Step 112 · 3.102286</title></circle>
+<circle cx="427.60" cy="264.93" r="2.6" fill="#c6fa93"><title>Step 120 · 3.100605</title></circle>
+<circle cx="451.51" cy="273.31" r="2.6" fill="#c6fa93"><title>Step 128 · 3.032584</title></circle>
+<circle cx="475.41" cy="263.75" r="2.6" fill="#c6fa93"><title>Step 136 · 3.110114</title></circle>
+<circle cx="499.32" cy="262.45" r="2.6" fill="#c6fa93"><title>Step 144 · 3.120696</title></circle>
+<circle cx="523.22" cy="264.11" r="2.6" fill="#c6fa93"><title>Step 152 · 3.107226</title></circle>
+<circle cx="547.13" cy="259.82" r="2.6" fill="#c6fa93"><title>Step 160 · 3.141977</title></circle>
+<circle cx="571.04" cy="263.12" r="2.6" fill="#c6fa93"><title>Step 168 · 3.115247</title></circle>
+<circle cx="594.94" cy="268.46" r="2.6" fill="#c6fa93"><title>Step 176 · 3.071940</title></circle>
+<circle cx="618.85" cy="271.52" r="2.6" fill="#c6fa93"><title>Step 184 · 3.047145</title></circle>
+<circle cx="642.75" cy="280.15" r="2.6" fill="#c6fa93"><title>Step 192 · 2.977166</title></circle>
+<circle cx="666.66" cy="261.82" r="2.6" fill="#c6fa93"><title>Step 200 · 3.125756</title></circle>
+<circle cx="690.56" cy="288.66" r="2.6" fill="#c6fa93"><title>Step 208 · 2.908138</title></circle>
+<circle cx="714.47" cy="263.37" r="2.6" fill="#c6fa93"><title>Step 216 · 3.113207</title></circle>
+<circle cx="738.38" cy="271.84" r="2.6" fill="#c6fa93"><title>Step 224 · 3.044537</title></circle>
+<circle cx="762.28" cy="266.69" r="2.6" fill="#c6fa93"><title>Step 232 · 3.086269</title></circle>
+<circle cx="786.19" cy="261.89" r="2.6" fill="#c6fa93"><title>Step 240 · 3.125200</title></circle>
+<circle cx="810.09" cy="263.22" r="2.6" fill="#c6fa93"><title>Step 248 · 3.114408</title></circle>
+<circle cx="834.00" cy="272.83" r="4.4" fill="#c6fa93"><title>Step 256 · 3.036536</title></circle>
+<text x="87" y="117.3" fill="#c6fa93">4.330</text>
+<text x="847" y="276.8" fill="#c6fa93">3.037</text>
+</g></svg>

@@ -1,0 +1,56 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter_sha256": "2faba4250d7b3a98d10daa26e7bdedcfcae4d1b7741b73fd62e1a8e8854cd94f",
+  "source_sha256": "8800c860fc5df20c093d4c855396988e5a2a4b7ad505f468366c381166d69677",
+  "prompts_sha256": "8a2786f890b634b28544d80098a63bcfb4f42404021112d4e1a7d96733b0c36b",
+  "answers_sha256": "00866b9b4cdb1acf3362ec5c504fb04d129339b868f9e3bf18915cf3b4617e46",
+  "device": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3"
+  },
+  "settings": {
+    "seed": 1026,
+    "scale": 0.55,
+    "no_repeat_ngram_in_continuation": 6,
+    "sampling": {
+      "max_new_tokens": 288,
+      "do_sample": true,
+      "num_beams": 1,
+      "repetition_penalty": 1.05,
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": 40
+    }
+  },
+  "counts": {
+    "base": {
+      "n": 24,
+      "exact_once": 24,
+      "in_scene": 23,
+      "ends_before_cap": 24,
+      "median_length": 127.0,
+      "length_110_to_212": 21,
+      "copies_opening_16": 0,
+      "mean_repeated_4gram_share": 0.0,
+      "training_match_18": 0
+    },
+    "tuned": {
+      "n": 24,
+      "exact_once": 22,
+      "in_scene": 17,
+      "ends_before_cap": 24,
+      "median_length": 134.5,
+      "length_110_to_212": 20,
+      "copies_opening_16": 0,
+      "mean_repeated_4gram_share": 0.02938,
+      "training_match_18": 0
+    }
+  }
+}

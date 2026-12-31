@@ -1,0 +1,890 @@
+[
+  {
+    "id": "ferry",
+    "title": "夜渡",
+    "en": "The night ferry",
+    "opening": "渡口的灯灭了三回，沈七才把船靠上石阶。岸上等着个青衣妇人，一手提了只空鸟笼，一手把两个人的船钱搁在跳板上。沈七望了望她身后，只有一条辘辘作响的空巷。",
+    "line": "回来的那个人不走水路。",
+    "base": {
+      "text": "沈七低头看那空鸟笼，笼底压着半片枯叶，叶边还沾着水渍。他忽然抬头，目光撞上妇人眼底的光，便听见她轻声说：“回来的那个人不走水路。”沈七的手一颤，船钱滑落跳板，砸进泥里。他盯着她，喉头动了动，却没再说话，只把船篙插进水里，船身微微一晃，像要沉下去。",
+      "tokens": 109,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 46,
+        "after_han": 49,
+        "in_scene": true,
+        "length": 123,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那妇人道：“你家的船是走水路来的？”沈七道：“是。”那妇人道：“回来的那个人不走水路。”沈七道：“他怎么走的？”那妇人道：“他走的是陆路。”沈七道：“他怎么走的？”那妇人道：“他走的是陆路。”沈七道：“他怎么走的？”那妇人道：“他走的是陆路。”沈七道：“他怎么走的？”那妇人道：“他走的是陆路。”",
+      "tokens": 115,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 22,
+        "after_han": 72,
+        "in_scene": true,
+        "length": 148,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.53465
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "ferry-b",
+    "title": "夜渡·换一句话",
+    "en": "The night ferry, another line",
+    "opening": "渡口的灯灭了三回，沈七才把船靠上石阶。岸上等着个青衣妇人，一手提了只空鸟笼，一手把两个人的船钱搁在跳板上。沈七望了望她身后，只有一条辘辘作响的空巷。",
+    "line": "这回换我来撑船。",
+    "base": {
+      "text": "沈七正欲开口，那妇人忽然抬眼，目光如针，直刺他心口。她轻轻一甩袖，鸟笼“哐”地落地，笼底竟有半片枯叶浮起，似是活物。她嘴角微扬，声音冷得像霜：“这回换我来撑船。”沈七怔住，手里的桨“啪”地掉进水里，浪花溅起，映出她脸上那抹不似人间的笑。他低头看脚边，水纹里浮着半枚铜钱，字迹模糊，却分明写着“归”。",
+      "tokens": 133,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 59,
+        "after_han": 56,
+        "in_scene": true,
+        "length": 149,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那妇人见他来了，便道：“你来了！快上楼去，我给你拿行李。”沈七道：“这回换我来撑船。”妇人道：“你怎好？你不是说要等我么？”沈七道：“我等你，你等我，何苦呢！”妇人道：“你若不等我，我也不等你了。”沈七道：“你若不等我，我也不等你了。”妇人道：“你若不等我，我也不等你了。”沈七道：“你若不等我，我也不等你了。”",
+      "tokens": 132,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 25,
+        "after_han": 82,
+        "in_scene": true,
+        "length": 156,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.31532
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "pawn",
+    "title": "典当行",
+    "en": "The pawnshop",
+    "opening": "小满到恒昌当铺做学徒的头一天，师父叫他将一件旧棉袍拆了。夹层里没藏着金银，倒缝着张红纸剪的窗花。小满认得那手艺，手上一抖，剪去了半只喜鹊。",
+    "line": "这件衣裳，家母还穿着呢。",
+    "base": {
+      "text": "小满的手指微微发颤，红纸边缘的喜鹊被他剪断，半只歪斜地掉在木案上，像一只折翼的鸟。他低头盯着那片残纸，忽然抬头，声音轻得几乎被风卷走：“这件衣裳，家母还穿着呢。”脸上的血色褪尽，眼眶一热，手指无意识地抚过胸前的旧布料，仿佛触到了母亲温热的呼吸。",
+      "tokens": 101,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 60,
+        "after_han": 37,
+        "in_scene": true,
+        "length": 122,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "师父道：“你这孩子，怎么这样粗心？”小满道：“这件衣裳，家母还穿着呢。”师父道：“你母亲穿的，我怎会不知道？你母亲是去年冬天病死的。”小满听了这话，吓了一跳，忙问：“那件棉袍子，是哪位太太给我的？”师父道：“是你父亲给你的。”",
+      "tokens": 82,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 16,
+        "after_han": 60,
+        "in_scene": true,
+        "length": 113,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0241
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "pawn-b",
+    "title": "典当行·换一句话",
+    "en": "The pawnshop, another line",
+    "opening": "小满到恒昌当铺做学徒的头一天，师父叫他将一件旧棉袍拆了。夹层里没藏着金银，倒缝着张红纸剪的窗花。小满认得那手艺，手上一抖，剪去了半只喜鹊。",
+    "line": "你剪的正是我要找的地方。",
+    "base": {
+      "text": "小满的手指微微发颤，红纸边缘的喜鹊翅膀已断，他低头盯着那片残缺的窗花，忽然听见身后脚步声轻响。师父站在门口，目光沉静，缓缓开口：“你剪的正是我要找的地方。”小满猛地抬头，脸涨得通红，手心沁出冷汗，却不敢言语，只把残纸攥得更紧，仿佛那半只喜鹊还活着，会飞回来。",
+      "tokens": 101,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 57,
+        "after_han": 44,
+        "in_scene": true,
+        "length": 129,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "师父见了，说：“你剪的正是我要找的地方。”小满道：“我怎会剪的？是前日从一个老妇人手里买来的。”师父道：“你买来的？”小满道：“是的。”师父道：“你买来的，怎么又剪去了一半？”小满道：“我买来的时候，是整的，后来自己剪的。”师父道：“你买来的，怎么又剪去了一半？”小满道：“我买来的时候，是整的，后来自己剪的。”",
+      "tokens": 115,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 5,
+        "after_han": 100,
+        "in_scene": false,
+        "length": 156,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.32743
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "stage",
+    "title": "空戏台",
+    "en": "An empty stage",
+    "opening": "戏园子散了场，阿蓉独自在妆台前卸头面。忽听台下有人叫好，一声落定，又是一声。她掀开帘子一瞧，头排只坐着个卖花的聋婆婆，膝上横放着一双湿透了的靴子。",
+    "line": "劳驾把方才那句再唱一遍。",
+    "base": {
+      "text": "聋婆婆颤巍巍地抬起枯手，指了指台上的空位，嘴里喃喃：“劳驾把方才那句再唱一遍。”  \n阿蓉怔住，低头看那双湿靴，鞋尖还沾着昨夜雨泥，忽然笑了，轻声道：“您是说，那句‘风起时，人未归’？”  \n聋婆婆眼皮一跳，嘴角微动，竟也跟着哼了起来，声音沙哑却清亮，像从旧井底浮出的水。",
+      "tokens": 112,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 23,
+        "after_han": 73,
+        "in_scene": true,
+        "length": 136,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "阿蓉正要问，那聋婆婆忽然站起来，向台上一指，大声道：“劳驾把方才那句再唱一遍。”台上的老生忙唱了一遍。聋婆婆又道：“这句唱得不好，你再唱一遍。”老生又唱了一遍。聋婆婆又道：“这句唱得不好，你再唱一遍。”老生又唱了一遍。聋婆婆又道：“这句唱得不好，你再唱一遍。”老生又唱了一遍。聋婆婆又道：“这句唱得不好，你再唱一遍。”",
+      "tokens": 121,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 22,
+        "after_han": 95,
+        "in_scene": true,
+        "length": 159,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.512
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "stage-b",
+    "title": "空戏台·换一句话",
+    "en": "An empty stage, another line",
+    "opening": "戏园子散了场，阿蓉独自在妆台前卸头面。忽听台下有人叫好，一声落定，又是一声。她掀开帘子一瞧，头排只坐着个卖花的聋婆婆，膝上横放着一双湿透了的靴子。",
+    "line": "你爹从来不穿这么大的鞋。",
+    "base": {
+      "text": "阿蓉怔住，指尖顿在镜框上，那聋婆婆正低头搓着靴子，指节发白。她忽然抬头，目光如针，直刺过来：“你爹从来不穿这么大的鞋。”  \n阿蓉心头一颤，手一抖，头面滑落，跌在青砖地上，碎玉簌簌。她不敢看那双靴子，只觉脚底发凉，仿佛踩进了自己年少时的雪地里。",
+      "tokens": 102,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 39,
+        "after_han": 51,
+        "in_scene": true,
+        "length": 122,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那聋婆婆见他女儿出来，便道：“姑娘，你爹从来不穿这么大的鞋。”阿蓉道：“我爹是穿大鞋的，你别管他。”聋婆婆道：“姑娘，你爹是穿大鞋的，你别管他。”阿蓉道：“我爹是穿大鞋的，你别管他。”聋婆婆道：“姑娘，你爹是穿大鞋的，你别管他。”阿蓉道：“我爹是穿大鞋的，你别管他。”聋婆婆道：“姑娘，你爹是穿大鞋的，你别管他。”",
+      "tokens": 130,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 157,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.5913
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "seal",
+    "title": "错印",
+    "en": "The seal",
+    "opening": "新任知县到了任，头一桩公事便是清点库银。陈师爷领着他走到库门前，见封皮平整，朱印鲜明，忽然回过身来，打发捧钥匙的差人去后院取一面镜子。",
+    "line": "大人且把这四个字倒过来看。",
+    "base": {
+      "text": "差人刚转身，陈师爷便指着库门上的“库银”二字，忽然朗声道：“大人且把这四个字倒过来看。”知县一愣，忙俯身细看，只见“银库”二字倒置，竟与“库银”相合，心下微动，脸上却不动声色，只道：“此乃老规矩，倒写以示防伪。”陈师爷嘴角微扬，目光如刀，未语，已知其意。",
+      "tokens": 108,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 24,
+        "after_han": 64,
+        "in_scene": true,
+        "length": 127,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "差人去了，陈师爷便道：“大人，这封皮上四个字，是‘库银’二字，倒过来就是‘银库’二字了。”知县道：“大人且把这四个字倒过来看。”陈师爷道：“这四个字，是‘库银’二字，倒过来就是‘银库’二字了。”知县道：“好！好！好！这封皮上写的，是‘银库’二字，不是‘库银’二字，可见是银库，不是库银了。”",
+      "tokens": 117,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 36,
+        "after_han": 56,
+        "in_scene": true,
+        "length": 145,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.25743
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "seal-b",
+    "title": "错印·换一句话",
+    "en": "The seal, another line",
+    "opening": "新任知县到了任，头一桩公事便是清点库银。陈师爷领着他走到库门前，见封皮平整，朱印鲜明，忽然回过身来，打发捧钥匙的差人去后院取一面镜子。",
+    "line": "您要查的那个人就在门里。",
+    "base": {
+      "text": "差人刚转身，陈师爷便将镜子轻轻搁在案上，指尖轻点镜面，目光如刀般扫过库门。片刻，他忽地抬头，声音冷得像冰：“您要查的那个人就在门里。”知县一怔，正欲追问，陈师爷已缓缓合上账册，低声道：“昨夜三更，我亲眼见他从门缝里钻出，手里攥着半块银票，脚底还沾着泥——那不是库银，是赃。”知县脸色骤变，手心沁出冷汗。",
+      "tokens": 129,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 46,
+        "after_han": 69,
+        "in_scene": true,
+        "length": 151,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "差人去了，陈师爷便把那封皮打开，取出一本册子，又取出一张纸，拿笔在纸上写了一行字，又把那封皮合好，仍旧放在柜上。新任知县道：“这封皮是何人封的？”陈师爷道：“您要查的那个人就在门里。”新任知县道：“我怎知道他姓甚名谁？”陈师爷道：“您要查的那个人就在门里。”新任知县道：“我怎知道他姓甚名谁？”",
+      "tokens": 120,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 147,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.24786
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "umbrella",
+    "title": "还伞",
+    "en": "The borrowed umbrella",
+    "opening": "一场秋雨，把在外跑了十年生意的罗三留在了故乡。次日清早，他照母亲的嘱咐，拿了把油纸伞到西街还给旧邻。门上挂着锁，门槛倒擦得干干净净。",
+    "line": "她每逢下雨便来擦一回。",
+    "base": {
+      "text": "罗三蹲下身，指尖轻触门槛，木纹里渗着湿气，像极了那年母亲病重前的黄昏。他忽然抬头，目光落在门楣上那块褪色的红布——是母亲当年亲手缝的。风从巷口吹来，檐角滴水，他低声说：“她每逢下雨便来擦一回。”声音轻得像雨点落进瓦盆，可屋檐下那棵老槐树，叶子却微微一颤，仿佛听见了什么。他怔住，手心发烫，仿佛那抹红布，正从时光深处缓缓浮起。",
+      "tokens": 136,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 73,
+        "after_han": 57,
+        "in_scene": true,
+        "length": 162,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "罗三见门槛擦得干干净净，心里想道：“她每逢下雨便来擦一回。”他正要进去，忽听门外有脚步声，回头一看，原来是邻居王大娘。王大娘见了罗三，便问：“你回来了？”罗三说：“我回来了。”王大娘说：“你母亲病好了么？”罗三说：“好些了。”王大娘说：“你母亲病好了，你可别忘了替她买药。”罗三答应了，便同王大娘一同进去了。",
+      "tokens": 118,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 15,
+        "after_han": 96,
+        "in_scene": true,
+        "length": 154,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0678
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "dumpling",
+    "title": "团年饭",
+    "en": "A place at dinner",
+    "opening": "年三十的饺子端上来，阿巧照旧摆了五副碗筷。大嫂忍了一冬，到这会儿才伸手把靠窗的那双筷子收了。屋里谁也没有言语，汤锅在炉上扑扑直响。",
+    "line": "今儿让我坐他的位子吧。",
+    "base": {
+      "text": "大嫂的手停在半空，指尖微微发颤，目光落在那副空着的碗上，忽然抬眼，声音轻得像风过檐角：“今儿让我坐他的位子吧。”  \n阿巧低头搅动汤勺，汤水翻腾，映出她苍白的脸。她没抬头，只轻轻说：“你早该说的。”  \n屋外雪落无声，炉火渐熄，只剩汤锅里咕嘟作响，像在应和那句未说完的话。",
+      "tokens": 111,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 38,
+        "after_han": 62,
+        "in_scene": true,
+        "length": 136,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "阿巧说：“你坐你的位子吧。”大嫂道：“今儿让我坐他的位子吧。”阿巧道：“你坐你的位子吧。”大嫂道：“今儿让我坐他的位子吧。”阿巧道：“你坐你的位子吧。”大嫂道：“今儿让我坐他的位子吧。”阿巧道：“你坐你的位子吧。”大嫂道：“今儿让我坐他的位子吧。”阿巧道：“你坐你的位子吧。”大嫂道：“今儿让我坐他的位子吧。”",
+      "tokens": 121,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 155,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.77679
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "inn",
+    "title": "客店簿",
+    "en": "The inn register",
+    "opening": "孙掌柜将客簿从头翻到底，满脸赔笑，说小店决没有这位客人。来寻人的姑娘也不急，叫茶房端来一盆热水，把湿手巾往账房先生的算盘上一搭。",
+    "line": "我认得他打算盘的声音。",
+    "base": {
+      "text": "茶房端来热水，姑娘将湿手巾轻轻搭在算盘上，指尖微颤，忽然抬头，目光落在账房先生枯瘦的手背上，轻声说：“我认得他打算盘的声音。”账房先生猛地一抖，算盘珠子“啪”地散落一地，脸色煞白，嘴唇哆嗦着，却发不出半句言语，只盯着那盆热水，仿佛里面映出的不是水影，而是多年前街角那间破庙里，他亲手打过的一场雨。",
+      "tokens": 117,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 44,
+        "after_han": 74,
+        "in_scene": true,
+        "length": 148,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.008
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那账房先生道：“这算盘是新买的，我认得他打算盘的声音。”来寻人的姑娘道：“你认得声音，难道认得人么？”那账房先生道：“我认得他打算盘的声音，也认得他这个人。”来寻人的姑娘道：“你认得他打算盘的声音，也认得他这个人，那有这样巧的事！”那账房先生道：“我认得他打算盘的声音，也认得他这个人，那有这样巧的事！”",
+      "tokens": 111,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 152,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.46721
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "embroidery",
+    "title": "绣坊",
+    "en": "The embroidery shop",
+    "opening": "绣坊里最年长的师傅眼睛坏了，东家便叫她把最后一幅屏风交给徒弟。两人并排坐在天井里拆绷子，徒弟才剪断第一根线，师傅就把手按在了牡丹花心上。",
+    "line": "这里原是要留给你落款的。",
+    "base": {
+      "text": "她指尖微微一颤，线头垂在花心旁，像一根未断的命。徒弟低头看着那抹淡粉，忽然听见她轻声说：“这里原是要留给你落款的。”风从天井吹过，扯动了半边帘子，她眼眶微红，手指却稳稳地抚过花心，仿佛在确认什么，又仿佛在替谁补上一句未说出口的话。",
+      "tokens": 95,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 39,
+        "after_han": 51,
+        "in_scene": true,
+        "length": 115,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "徒弟道：“这怎么好？我怎敢动？”师傅道：“你怎不敢动？你若不动，我可要生气了！”说著，便把那根线一扯，扯断了。徒弟道：“这里原是要留给你落款的。”师傅道：“你不要管这个，你只管动手就是了。”说著，又把第二根线扯断了。徒弟道：“这怎么好？我怎敢动？”",
+      "tokens": 97,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 44,
+        "after_han": 39,
+        "in_scene": true,
+        "length": 124,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.14286
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "clock",
+    "title": "迟了半刻",
+    "en": "A slow clock",
+    "opening": "秦家老爷请人修钟，讲明价钱，偏又立了一条奇怪的规矩，钟修妥了，仍旧要慢半刻。修钟匠人在厅上守了一日，到掌灯时分，果然听得隔壁一架钟先响了。",
+    "line": "要等她走过这道廊才好敲。",
+    "base": {
+      "text": "修钟匠人正低头看表，忽见檐角风铃轻响，抬头望见廊下青石板上，一袭素衣女子缓步而来。他心头一震，手指微颤，低声念道：“要等她走过这道廊才好敲。”女子未停，目光淡淡扫过他，嘴角微扬，似笑非笑，脚步却愈发从容，仿佛那钟声，本就该在她影子落定之后，才肯应和。",
+      "tokens": 107,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 50,
+        "after_han": 46,
+        "in_scene": true,
+        "length": 125,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "秦家老爷说：“你快去罢！”修钟匠人答应一声，便走下楼来。秦家老爷又吩咐他：“要等她走过这道廊才好敲。”修钟匠人答应一声，走到廊下，只见秦氏小姐已从廊上走过，他便立刻敲了三声。秦家老爷听见，便问：“怎么敲得这么慢？”修钟匠人道：“我听他走过廊子，才敲的。”",
+      "tokens": 102,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 30,
+        "after_han": 62,
+        "in_scene": true,
+        "length": 127,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.08
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "snow",
+    "title": "雪地",
+    "en": "After the snow",
+    "opening": "县城落了头一场雪，巡夜的老周在衙门外捡到一串钥匙。顺着雪地上一行脚印追过去，脚印直通自家灶房。媳妇正往锅里下着面条，看见他进来，多抓了一把。",
+    "line": "锅盖底下也有一把。",
+    "base": {
+      "text": "老周手抖着把钥匙插进灶台缝隙，火光映得他眼眶发红。媳妇低头搅面，忽然抬头，声音轻得像雪落：“锅盖底下也有一把。”她指尖一滑，掀开锅盖，热气扑面，底下竟压着半枚锈迹斑斑的铜钥匙，歪斜地嵌在灰烬里。老周怔住，喉咙发紧，半晌才喃喃：“这……是昨夜我丢的。”",
+      "tokens": 108,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 40,
+        "after_han": 56,
+        "in_scene": true,
+        "length": 125,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "老周道：“你瞧，这锅盖底下也有一把。”媳妇道：“我怎么不知道？”老周道：“你怎会不知道？你不是说锅盖底下有把钥匙么？”媳妇道：“是的，是的，我就是说锅盖底下有把钥匙，可没说锅盖底下有把钥匙。”老周道：“你这话倒说得怪，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有把钥匙，锅盖底下有",
+      "tokens": 288,
+      "ended": false,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 375,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.77429
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "receipt",
+    "title": "欠条",
+    "en": "The debt",
+    "opening": "兄弟两个分家，桌上摆着田契、店契和一匣子碎银。做哥哥的把值钱的东西都推到弟弟面前，单拣出一张被虫蛀去半边的欠条，仔仔细细夹进贴身的账本里。",
+    "line": "这笔账该咱们去还。",
+    "base": {
+      "text": "他低头摩挲着那张欠条，指尖微微发颤，忽然抬头，目光沉静如井水，说：“这笔账该咱们去还。”  \n弟弟怔住，碗里的粥晃了晃，洒了一地。哥哥缓缓合上账本，声音轻得像风：“当年你爹欠的，我娘也欠的，如今我欠的，终究得由我来还。”  \n窗外雨声渐密，檐角滴水，敲在青石板上，一声一声，仿佛应和着那未尽的债。",
+      "tokens": 120,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 28,
+        "after_han": 82,
+        "in_scene": true,
+        "length": 148,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "弟弟道：“哥，你这账本里头有几笔账目，我都不认得，你替我说说看。”哥哥道：“这笔账该咱们去还。”弟弟道：“什么账？”哥哥道：“这是一张欠条，是去年冬天，我跟你说过的，你借了我二百两银子，我欠你三百两银子，你替我还了二百两，还剩一百两银子，我欠你的。”",
+      "tokens": 98,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 29,
+        "after_han": 62,
+        "in_scene": true,
+        "length": 125,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0625
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "letter",
+    "title": "代笔",
+    "en": "A letter home",
+    "opening": "方先生在桥边摆摊替人写信，来了个风尘仆仆的老妇，报出儿子的住址，要他代写几句家常。方先生听得那地址，蘸了三回墨，纸上还空着一个字。",
+    "line": "你照旧写娘在家中一切都好。",
+    "base": {
+      "text": "老妇的手微微发抖，指甲缝里嵌着泥灰，她盯着纸角，忽然抬头，声音轻得像风吹过枯叶：“你照旧写娘在家中一切都好。”方先生笔尖一顿，墨汁滴落，洇开一片深褐，他低头看去，纸上的“好”字歪斜如泪痕，嘴角竟浮起一丝苦笑，喃喃道：“这字，我写过千百遍，可从没写给谁。”",
+      "tokens": 105,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 35,
+        "after_han": 58,
+        "in_scene": true,
+        "length": 127,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "老妇道：“你写罢，我等你写完。”方先生道：“你儿子是住在哪个地方？”老妇道：“住在城外的西门里。”方先生道：“你儿子是住西门里的哪一户人家？”老妇道：“住在西门里二十八号。”方先生道：“你照旧写娘在家中一切都好。”老妇道：“你写罢，我等你写完。”方先生道：“你儿子是住在哪个地方？”",
+      "tokens": 105,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 70,
+        "after_han": 25,
+        "in_scene": true,
+        "length": 141,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.30769
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "mirror",
+    "title": "旧照相馆",
+    "en": "The portrait studio",
+    "opening": "城南照相馆最后一日开张，一个白发老头捧来半张合影，要补全旁边那个人。照相的许师傅拿起放大镜看了一会儿，没问那人相貌，倒问起当日刮的是什么风。",
+    "line": "她的辫子该往哪边摆呢？",
+    "base": {
+      "text": "许师傅的手指轻轻抚过底片边缘，目光落在那道模糊的阴影上，忽然停住，抬头望向窗外飘过的灰云。他沉了片刻，声音轻得像风拂过檐角：“她的辫子该往哪边摆呢？”  \n白发老头怔住，手指微微颤抖，低头看着手中那半张泛黄的照片，嘴唇动了动，终究没说话，只把照片轻轻合上，放进怀里，像藏起一段再也回不去的梦。",
+      "tokens": 109,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 56,
+        "after_han": 60,
+        "in_scene": true,
+        "length": 146,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "老头说：“刮的是北风。”许师傅道：“那可难了！我这人是靠风刮的，刮北风，我便得把人往南摆，刮南风，我便得把人往北摆。你瞧，他这人是往南摆，刮的是北风，怎么还往南摆呢？”老头道：“她的辫子该往哪边摆呢？”许师傅道：“这可难了！我这人是靠风刮的，刮北风，我便得把人往南摆，刮南风，我便得把人往北摆。你瞧，他这人是往南摆，刮的是北风，怎么还往南摆呢？”",
+      "tokens": 156,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 70,
+        "after_han": 59,
+        "in_scene": true,
+        "length": 173,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.43382
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "tea",
+    "title": "两盏茶",
+    "en": "Two bowls of tea",
+    "opening": "城里两家茶庄斗了二十年，刘老板病倒，来探病的头一个人倒是街对面那位冤家。来人把两只盖碗往床前一搁，先拿袖口将碗底的字号遮住了。",
+    "line": "你先尝尝哪一碗是你家的。",
+    "base": {
+      "text": "他指尖轻点碗沿，目光沉静，忽然开口：“你先尝尝哪一碗是你家的。”  \n刘老板咳了两声，眼眶微红，却没动，只盯着那被遮住的字号。  \n来人抿了一口，缓缓放下，又道：“这碗底的墨迹，是二十年前你娘亲手写的。”  \n刘老板猛地睁眼，手抖得几乎握不住被角，喉头滚动，终是没出声。",
+      "tokens": 104,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 15,
+        "after_han": 79,
+        "in_scene": true,
+        "length": 135,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0098
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "刘老板道：“你先尝尝哪一碗是你家的。”那人道：“这碗是你的，那碗是我的。”刘老板道：“你先尝尝哪一碗是你的？”那人道：“这碗是你的，那碗是我的。”刘老板道：“你先尝尝哪一碗是你的？”那人道：“这碗是你的，那碗是我的。”刘老板道：“你先尝尝哪一碗是你的？”那人道：“这碗是你的，那碗是我的。”刘老板道：“你先尝尝哪一碗是你的？”",
+      "tokens": 115,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 4,
+        "after_han": 108,
+        "in_scene": false,
+        "length": 163,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.75833
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "bridge",
+    "title": "拆桥",
+    "en": "The last stone",
+    "opening": "老木匠带着徒弟拆桥，桥面卸得只剩最后一块板，河东忽来了十来个孩子，各人手里攥着一支毛笔。打头的是私塾先生的女儿，她从袖里抽出一张纸来。",
+    "line": "先生说桥也该有个名字。",
+    "base": {
+      "text": "她将纸轻轻展开，风一吹，墨迹晕开成一朵小花。孩子们围拢过来，眼睛亮亮的。私塾先生的女儿抬头望了望残桥，忽然开口：“先生说桥也该有个名字。”老木匠手一抖，扳手掉进河里，徒弟怔住，半天才低声说：“那……叫‘断梦桥’吧？”她摇头，又笑：“不，要叫‘笔渡桥’——笔尖落处，人便能渡过。”",
+      "tokens": 112,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 49,
+        "after_han": 48,
+        "in_scene": true,
+        "length": 139,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那孩子把纸递与老木匠，说：“先生说桥也该有个名字。”老木匠接过来看，上面写着“长虹”二字。老木匠道：“这名字好！我叫你爹叫‘长虹’，你叫‘长虹’，这桥就叫‘长虹桥’罢！”那孩子道：“先生说桥也该有个名字。”老木匠道：“这名字好！我叫你爹叫‘长虹’，你叫‘长虹’，这桥就叫‘长虹桥’罢！”",
+      "tokens": 121,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 143,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.34653
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "eggs",
+    "title": "鸡蛋钱",
+    "en": "The price of eggs",
+    "opening": "赶集散了，摆摊的周嫂数了两遍铜钱，硬说卖鸡蛋亏了本。旁边卖鱼的汉子帮她算得分明，篮底还白剩三个蛋。她把篮子一挎，偏要拉他去见里长。",
+    "line": "你只算了鸡的账。",
+    "base": {
+      "text": "周嫂数着篮底剩下的蛋，手指在蛋壳上轻轻一碰，忽然抬头，眼波一转，直直盯住卖鱼汉子，“你只算了鸡的账。”汉子一怔，手里的秤杆“当”地掉在地上，脸上泛起红晕，低头不语。周奶奶却笑了，把篮子往肩上一搭，脚步轻快地朝里长家走去，嘴里还哼着老调子。",
+      "tokens": 99,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 36,
+        "after_han": 58,
+        "in_scene": true,
+        "length": 119,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "那汉子道：“我只算了鱼的账。”周奶奶道：“你只算了鸡的账。”那汉子道：“我只算了鱼的账。”周奶奶道：“你只算了鸡的账。”那汉子道：“我只算了鱼的账。”周奶奶道：“你只算了鸡的账。”那汉子道：“我只算了鱼的账。”周奶奶道：“你只算了鸡的账。”那汉子道：“我只算了鱼的账。”",
+      "tokens": 100,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 135,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.77083
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "lantern",
+    "title": "纸灯笼",
+    "en": "The lantern maker",
+    "opening": "七月半，扎灯彩的铺子接了笔大生意，客人定了九十九盏白灯笼，灯面上不许写字，只许画门。小徒弟画到第九十八盏，忽然把余下的一张纸塞到师父手中。",
+    "line": "咱们铺子的门还没画。",
+    "base": {
+      "text": "小徒弟的手抖着，指尖沾了朱砂，一滴落进灯芯灰里。师父低头看那张空白纸，灯影晃动，像有风从墙角吹来。他忽然抬头，声音沉得像压了十年的雪：“咱们铺子的门还没画。”  \n他顿了顿，又补了一句：“九十九盏，是给死人照路的，可我们这门，是活人走出来的。”",
+      "tokens": 99,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 59,
+        "after_han": 32,
+        "in_scene": true,
+        "length": 122,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "师父道：“你画你的，我来画。”小徒弟道：“咱们铺子的门还没画。”师父道：“你画你的，我来画。”小徒弟道：“你画你的，我来画。”师父道：“你画你的，我来画。”小徒弟道：“你画你的，我来画。”师父道：“你画你的，我来画。”小徒弟道：“你画你的，我来画。”师父道：“你画你的，我来画。”",
+      "tokens": 104,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 14,
+        "after_han": 73,
+        "in_scene": false,
+        "length": 140,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.70968
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "salt",
+    "title": "盐船",
+    "en": "The salt boat",
+    "opening": "押盐的船在浅滩搁住了，船老大一面叫人卸货，一面请了村中识字的张秀才来记数。秀才写到第三十包，问船老大借了把小刀，在竹筹上另刻了一道痕。",
+    "line": "这包盐怎么没有分量？",
+    "base": {
+      "text": "船老大正弯腰搬盐袋，忽见张秀才停下笔，手指抖着竹筹，抬头望他。风从河面吹来，掀动了船篷边的芦苇。张秀才忽然开口：“这包盐怎么没有分量？”船老大一怔，手里的盐袋“啪”地掉进水里，溅起几片白沫。他低头看那包盐，竟空空如也，只余半截绳子缠在木箱角上。",
+      "tokens": 110,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 49,
+        "after_han": 46,
+        "in_scene": true,
+        "length": 122,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "船老大说：“这包盐是前日从外头买来的，没有称过。”秀才说：“这包盐怎么没有分量？”船老大说：“这包盐是前日从外头买来的，没有称过。”秀才说：“这包盐怎么没有分量？”船老大说：“这包盐是前日从外头买来的，没有称过。”秀才说：“这包盐怎么没有分量？”船老大说：“这包盐是前日从外头买来的，没有称过。”",
+      "tokens": 117,
+      "ended": true,
+      "checks": {
+        "exact_once": false,
+        "before_han": null,
+        "after_han": null,
+        "in_scene": false,
+        "length": 148,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.72566
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "book",
+    "title": "书中人",
+    "en": "The bookbinder",
+    "opening": "城西书铺的规矩，旧书收来先拆封皮，免得夹带前人的字据。今儿拆开一本残缺的县志，伙计摸出一份戏单，头一个登台的竟是自家那位平日不苟言笑的掌柜。",
+    "line": "那时我还唱得上去。",
+    "base": {
+      "text": "伙计的手顿了顿，戏单上的墨迹已微微发黄，他盯着那行字，喉头一紧。掌柜立在门口，袖口沾着半片干枯的梅瓣，目光落在“时调·游园”四个字上，忽然轻声说：“那时我还唱得上去。”他指尖轻轻抚过戏单边缘，眼神恍惚，像是看见了多年前的灯影，又像是听见了锣鼓声从巷子深处悠悠传来。",
+      "tokens": 105,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 62,
+        "after_han": 44,
+        "in_scene": true,
+        "length": 132,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "他见了这戏单，便问伙计道：“这是什么？”伙计道：“是去年冬天，你到城里去的时候，我替你买来的。”掌柜道：“那时我还唱得上去。”伙计道：“你如今唱得上去么？”掌柜道：“唱得上去，唱得上去！”说著，把戏单翻过来看，只见上面写着“大班老生”四个字，底下又注著“王三胜”三个字。",
+      "tokens": 102,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 40,
+        "after_han": 55,
+        "in_scene": true,
+        "length": 135,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.03
+      },
+      "training_match_18": false
+    }
+  },
+  {
+    "id": "radio",
+    "title": "末班车",
+    "en": "The last bus",
+    "opening": "末班公交进站，司机提前开了后门。许宁等车上的人都走光了，才把一只装着旧收音机的购物袋放在前排座位上。司机从后视镜里看了她一眼，把报站的喇叭关了。",
+    "line": "下一站让我妈来报吧。",
+    "base": {
+      "text": "许宁低头看着购物袋，指尖轻轻抚过收音机锈迹斑斑的外壳，忽然抬头，目光穿过车窗，落在司机脸上。她声音轻得像风，“下一站让我妈来报吧。”司机愣住，手指微微一颤，正要开口，车却猛地一晃，颠簸着驶入下一段路。他盯着她，喉咙里滚出一句：“你……你妈？”许宁笑了，眼角有泪，没说话，只把袋子往自己腿上一放，闭上了眼。",
+      "tokens": 117,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 48,
+        "after_han": 69,
+        "in_scene": true,
+        "length": 152,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.0
+      },
+      "training_match_18": false
+    },
+    "tuned": {
+      "text": "许宁说：“下一站让我妈来报吧。”司机说：“好嘞！”许宁又说：“下一站是‘西山’，我下车。”司机说：“好嘞！”许宁又说：“下一站是‘东山’，我下车。”司机说：“好嘞！”许宁又说：“下一站是‘北山’，我下车。”司机说：“好嘞！”许宁又说：“下一站是‘中山’，我下车。”司机说：“好嘞！”许宁又说：“下一站是‘南山’，我下车。”司机说：“好嘞！”",
+      "tokens": 127,
+      "ended": true,
+      "checks": {
+        "exact_once": true,
+        "before_han": 3,
+        "after_han": 95,
+        "in_scene": false,
+        "length": 170,
+        "copies_opening_16": false,
+        "repeated_4gram_share": 0.56731
+      },
+      "training_match_18": false
+    }
+  }
+]

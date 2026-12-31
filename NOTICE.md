@@ -1,6 +1,6 @@
 # Attribution and scope
 
-This repository contains two personal prototypes by Chai1026. The procurement
+This repository contains three personal prototypes by Chai1026. The procurement
 scenarios, catalogue workflow and example business rules are simulated. No
 customer documents or production data enter the training recipes. Code and
 training runs were developed with assistance from Codex.
@@ -24,3 +24,18 @@ plus Jasmine Collins and Shubham Goel (UC Berkeley). See the
 - Changes include selecting household items, normalising catalogue categories and colour labels into Chinese, filtering ambiguous labels, removing duplicate records and sampling a subset. Only thumbnail pixels and the instruction enter the visual model. They are resized and normalised by its processor. Catalogue metadata supplies training labels.
 - Display photos, when present, are from the reserved subset, labelled with their ABO image IDs. Attribution and the CC BY 4.0 license follow them. No merchant review or conclusion about product quality is implied.
 - Model outputs are suggestions. No submission, bid decision or listing is published by the software. Do not send unapproved documents or customer images to a hosted notebook.
+
+## Chinese fiction
+
+The [fiction adapter](fiction/MODEL_CARD.md) adapts the attention projections of
+[Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)
+by the Qwen team and is released under [Apache 2.0](docs/Apache-2.0.txt).
+The [model card](fiction/MODEL_CARD.md#source-texts) identifies the six original
+works, their digital transcribers and the Project Gutenberg catalogue entries.
+See [edition fingerprints](fiction/books.json), the [GITenberg archives](https://github.com/GITenberg),
+the [Project Gutenberg permission page](https://www.gutenberg.org/policy/permission.html)
+and [OpenCC for Python](https://github.com/yichen0831/opencc-python).
+The pipeline selects passages, normalises punctuation and converts traditional to simplified
+characters in memory. The repository does not redistribute the source texts.
+The 24 writing exercises are original prompts. Their paired responses are machine-generated
+and may contain inaccurate, repetitive or dated content.

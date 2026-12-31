@@ -1,0 +1,87 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "adapter_sha256": "2faba4250d7b3a98d10daa26e7bdedcfcae4d1b7741b73fd62e1a8e8854cd94f",
+  "comparison_sha256": "899f09cff35d6aeb13d0f6a4f45916806d003796608efa471ab6b7e730476db2",
+  "prompts_sha256": "8a2786f890b634b28544d80098a63bcfb4f42404021112d4e1a7d96733b0c36b",
+  "device": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3"
+  },
+  "decode": {
+    "max_new_tokens": 288,
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.05
+  },
+  "held_out": {
+    "examples": 128,
+    "books": {
+      "25402": 128
+    },
+    "opening_chars": 11113,
+    "target_chars": 20402,
+    "line_chars": 1882,
+    "sha256": "1ad0864264328e41672f48502340faae40bb5319103b575c30b099c3235f4187",
+    "shared_han_window": 18,
+    "matches": 0,
+    "base": {
+      "full": {
+        "tokens": 16190,
+        "mean_nll": 4.317645,
+        "perplexity": 75.01176
+      },
+      "excluding_line_and_eos": {
+        "tokens": 14411,
+        "mean_nll": 4.8321594,
+        "perplexity": 125.48163
+      }
+    },
+    "tuned": {
+      "full": {
+        "tokens": 16190,
+        "mean_nll": 2.8995492,
+        "perplexity": 18.16595
+      },
+      "excluding_line_and_eos": {
+        "tokens": 14411,
+        "mean_nll": 3.249762,
+        "perplexity": 25.7842
+      }
+    }
+  },
+  "original_prompts": {
+    "unique_openings": 20,
+    "shared_han_window": 18,
+    "matches": 0,
+    "base": {
+      "n": 24,
+      "exact_once": 24,
+      "in_scene": 24,
+      "ends_before_cap": 24,
+      "median_length": 130.5,
+      "length_110_to_212": 24,
+      "copies_opening_16": 0,
+      "mean_repeated_4gram_share": 0.00074,
+      "training_match_18": 0
+    },
+    "tuned": {
+      "n": 24,
+      "exact_once": 16,
+      "in_scene": 12,
+      "ends_before_cap": 23,
+      "median_length": 148.0,
+      "length_110_to_212": 23,
+      "copies_opening_16": 0,
+      "mean_repeated_4gram_share": 0.40964,
+      "training_match_18": 0
+    }
+  },
+  "answers_sha256": "3ca34a6f11d3445707d32b02e1abe17a08f8581f73407bf87793633eab52a53a"
+}
