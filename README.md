@@ -49,7 +49,7 @@
 
 **技术取舍**　从五部清代白话小说抽取 2,048 段，每段找到一句已在原文中的台词，连同前文交给 Qwen3-4B，训练它写出台词前后的完整场景。单独留出《九命奇冤》的 128 段，核对时另算扣除已知台词和结束符的损失。24 道原创题在两套设置下各写一次，保留偏题和重复的例子。
 
-[语料来源](fiction/MODEL_CARD.md) · [选段与去重](fiction/corpus.py) · [训练](fiction/train.py) · [写作与改稿](fiction/workshop.py) · [写作设置](docs/fiction-writing.json) · [初始对照](docs/fiction-comparison.json)
+[语料来源](fiction/MODEL_CARD.md) · [选段与去重](fiction/corpus.py) · [训练](fiction/train.py) · [写作与改稿](fiction/workshop.py) · [写作设置](docs/fiction-writing.json) · [初始对照](docs/fiction-comparison.json) · [重放 96 份原稿和重新训练](docs/retraining/README.md#fiction)
 
 初始试写出现过整段循环问答。默认笔记本降低 LoRA 强度，在新续文里限制重复，保留原设置供读者核对。写作时还须留意人物关系、年代和动作能否前后衔接。
 

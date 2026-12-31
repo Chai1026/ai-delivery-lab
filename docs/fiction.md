@@ -2,7 +2,7 @@
 
 **给定一句人物台词，能不能把说话前后的事也写出来？**
 
-[打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [下载 LoRA](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.1.0) · [双稿对读 · 24 题](fiction-reader.md) · [查看训练日志](training/fiction.json)
+[打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [下载 LoRA](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.1.0) · [双稿对读 · 24 题](fiction-reader.md) · [查看训练日志](training/fiction.json) · [核对公开版本复训](retraining/README.md#fiction)
 
 > 渡口的灯灭了三回，沈七才把船靠上石阶。岸上等着个青衣妇人，一手提了只空鸟笼，一手把两个人的船钱搁在跳板上。沈七望了望她身后，只有一条辘辘作响的空巷。
 
@@ -76,6 +76,8 @@
 ![首轮训练记录，横轴为参数更新步，纵轴为训练交叉熵](fiction-loss.svg)
 
 曲线保留每个记录点。第 1 步单列，第 8 步是第 2 至 8 步的平均值，其后每 8 步一个均值。训练批次难度不同，曲线会波动。[训练器](../fiction/train.py) · [监督位置与拆批](../fiction/protocol.py) · [模型加载与投影](../fiction/model.py)
+
+用公开权重重新生成的 96 段与首轮存档完全一致。随后从底座重新训练了 256 步。两次训练得到的适配器权重文件摘要不同。复训后再运行第三格，《夜渡》首题的底座稿与存档相同，微调稿发生了变化。[两次训练的日志和复核方法](retraining/README.md#fiction)
 
 ## 用相同条件对照
 
@@ -159,6 +161,8 @@ python -m fiction.compare --adapter runs/fresh/fiction --out runs/fresh-comparis
 
 ## English
 
-**Dialogue-conditioned Chinese fiction writing.** Start the [Colab notebook](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) on a free T4 if available. Run all three cells to compare two drafts. In the last cell, enter a Chinese opening and one required sentence. The three actions start a new story, append a paragraph or replace the last paragraph. Copy the draft before disconnecting. Only the latest 380 characters are used for follow-up prompts.
+**Dialogue-conditioned Chinese fiction writing.** Start the [Colab notebook](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) on a free T4 if available. Run all three cells to compare two drafts. In the last cell, enter a Chinese opening and one required sentence. You can start a story, append a paragraph, replace the last paragraph or undo the last change. Copy the draft before disconnecting. Only the latest 380 characters are used for follow-up prompts.
 
 One epoch of LoRA training uses 2,048 passages from five historical novels. A sixth book supplies 128 reference passages. All 24 prompts have paired outputs in [writing mode](examples/drafts.json) and [the initial greedy run](examples/fiction.json). Greedy decoding with full-strength LoRA repeatedly looped and reduced exact-line retention from 24 to 16 prompts. The default uses seeded sampling, restricts 6-token repeats in the continuation and scales LoRA to 0.55. Clear `creative` for the original settings. Literal dialogue checks and reference likelihood cannot measure storytelling quality. Historical attitudes, repetitions, anachronisms and inconsistencies can appear. Read the [model card](../fiction/MODEL_CARD.md) for limitations and credits.
+
+All 96 outputs were reproduced using the released weights. A separate run retrained the adapter on the same T4 and checked the first prompt. See the [reproduction notes](retraining/README.md#fiction) and [verification record](retraining/fiction-verification.json).

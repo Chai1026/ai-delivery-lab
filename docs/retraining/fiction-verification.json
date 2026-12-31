@@ -1,0 +1,121 @@
+{
+  "repeated_writing": {
+    "examples": 24,
+    "same_texts": {
+      "base": 24,
+      "tuned": 24
+    },
+    "answers_sha256": "00866b9b4cdb1acf3362ec5c504fb04d129339b868f9e3bf18915cf3b4617e46",
+    "writing_sha256": "2128fd79043673f19d5cb95a8d39c5d0d4de7832f2f69797b6d6dc8af4e010d2",
+    "same_answers_file": true,
+    "same_writing_file": true
+  },
+  "release": "v1.1.0",
+  "hardware": "Tesla T4",
+  "environment": "Separate Python processes, same Colab T4 runtime. Public notebook code cells executed in order.",
+  "reuse": {
+    "started_utc": "2026-12-31T06:48:23.103239+00:00",
+    "notebook_sha256": "f372cad9ba38e6fec54d8d9a64c8136ac6d4975fee69750518f9cd996bffe01e",
+    "notebook_mode": "试用已训练模型",
+    "first_pair_text_matches": {
+      "base": true,
+      "tuned": true
+    },
+    "finished_utc": "2026-12-31T06:51:07.170991+00:00",
+    "append": {
+      "action": "续写下一段",
+      "paragraphs_including_opening": 3,
+      "prior_paragraphs_unchanged": true,
+      "sampled": true,
+      "new_text_chars": 140
+    },
+    "rewrite": {
+      "action": "重写末段",
+      "paragraphs_including_opening": 3,
+      "prior_paragraphs_unchanged": true,
+      "sampled": true,
+      "new_text_chars": 156
+    },
+    "undo_restored_first_append": true
+  },
+  "repeated_comparison": {
+    "examples": 24,
+    "same_texts": {
+      "base": 24,
+      "tuned": 24
+    },
+    "answers_sha256": "3ca34a6f11d3445707d32b02e1abe17a08f8581f73407bf87793633eab52a53a",
+    "comparison_sha256": "ebf65ce90fece5dec8de0e3889b0d89e711ea38d2ff13002e040266e07c1f7a9",
+    "same_answers_file": true,
+    "same_comparison_file": true
+  },
+  "retraining": {
+    "same_input_and_settings": [
+      "base",
+      "revision",
+      "source_sha256",
+      "seed",
+      "examples",
+      "epochs",
+      "steps",
+      "data",
+      "order_sha256",
+      "input_tokens",
+      "supervised_tokens",
+      "rank",
+      "alpha",
+      "modules",
+      "trainable",
+      "batch",
+      "gradient_accumulation",
+      "learning_rate",
+      "lora_dropout",
+      "optimizer",
+      "weight_decay",
+      "clip_grad_norm"
+    ],
+    "same_weights_file": false,
+    "run_sha256": "37e2a424fd394523b28fbc6c8154bd066ca2852d68415a9357202145feae2fdb",
+    "started_utc": "2026-12-31T07:05:41.467997+00:00",
+    "notebook_sha256": "f372cad9ba38e6fec54d8d9a64c8136ac6d4975fee69750518f9cd996bffe01e",
+    "notebook_mode": "重新训练",
+    "first_pair_text_matches": {
+      "base": true,
+      "tuned": false
+    },
+    "finished_utc": "2026-12-31T07:24:54.041510+00:00",
+    "regenerated_pair": {
+      "opening": "渡口的灯灭了三回，沈七才把船靠上石阶。岸上等着个青衣妇人，一手提了只空鸟笼，一手把两个人的船钱搁在跳板上。沈七望了望她身后，只有一条辘辘作响的空巷。",
+      "line": "回来的那个人不走水路。",
+      "base": {
+        "text": "沈七正欲开口，那妇人忽然抬头，目光如针，直刺进他眼底。她手指轻轻一颤，鸟笼里那只枯鸟扑棱着翅膀，跌落于地。风过处，巷口纸灯笼晃了晃，忽地熄灭。她声音冷得像冰，“回来的那个人不走水路。”沈七怔住，手心汗湿，脚下一滑，几乎跌入水边石缝。他抬头看天，云层压得低，仿佛压住了整条河。",
+        "tokens": 118,
+        "ended": true,
+        "checks": {
+          "exact_once": true,
+          "before_han": 68,
+          "after_han": 38,
+          "in_scene": true,
+          "length": 137,
+          "copies_opening_16": false,
+          "repeated_4gram_share": 0.0
+        }
+      },
+      "tuned": {
+        "text": "沈七便道：“回来的那个人不走水路。”妇人听了，也便把眼珠一转，向沈七道：“你且别动，等我问问这二位。”说罢，便把两个男人的船钱接过去，拿手去一摸，摸出两只银洋来，便道：“好！好！好！你们两个真是好心肠！”说罢，又向沈七道：“你们都是水路上的人，这船钱我多付些，就做你们的点心罢！”",
+        "tokens": 116,
+        "ended": true,
+        "checks": {
+          "exact_once": true,
+          "before_han": 4,
+          "after_han": 97,
+          "in_scene": false,
+          "length": 140,
+          "copies_opening_16": false,
+          "repeated_4gram_share": 0.01852
+        }
+      }
+    }
+  },
+  "verified_utc": "2026-12-31T07:24:55.544411+00:00"
+}
