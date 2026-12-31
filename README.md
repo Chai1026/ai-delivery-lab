@@ -8,7 +8,7 @@
 | [一张主图能填哪些上架字段？](docs/catalog.md) | 从图片提取类目和色系，拼出建议品名，保留待补信息。 | [打开商品笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/main/notebooks/catalog.ipynb) |
 | [人物为什么会说这句话？](docs/fiction.md) | 给一个开头和一句台词，试写一段白话小说。可以续写下一段，也可以换一句话重写末段。 | [打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) |
 
-**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [24 组小说续写](docs/examples/drafts.json) · [全部发布版本](https://github.com/Chai1026/ai-delivery-lab/releases)
+**只想看结果**　[桥梁标核对清单](docs/examples/bridge.json) · [设备增补清单](docs/examples/equipment.json) · [三张商品图与草稿](docs/catalog.md) · [24 组小说双稿对读](docs/fiction-reader.md) · [全部发布版本](https://github.com/Chai1026/ai-delivery-lab/releases)
 
 **想核对训练过程**　[首轮训练日志](docs/training) · [用公开笔记本重新训练的记录](docs/retraining/README.md)
 
@@ -45,7 +45,7 @@
 
 渡口有位青衣妇人，提着空鸟笼，明明只有一个人，却付了两个人的船钱。给模型同样的开头，第一次要人物说“回来的那个人不走水路。”第二次换成“这回换我来撑船。”两段会怎样发展？
 
-[在 Colab 动手写](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [阅读原文和局限](docs/fiction.md) · [写作模式 48 份稿件](docs/examples/drafts.json) · [初始设置 48 份稿件](docs/examples/fiction.json)
+[在 Colab 动手写](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [按篇名翻阅 24 组双稿](docs/fiction-reader.md) · [选段、训练与局限](docs/fiction.md)
 
 **技术取舍**　从五部清代白话小说抽取 2,048 段，每段找到一句已在原文中的台词，连同前文交给 Qwen3-4B，训练它写出台词前后的完整场景。单独留出《九命奇冤》的 128 段，核对时另算扣除已知台词和结束符的损失。24 道原创题在两套设置下各写一次，保留偏题和重复的例子。
 
@@ -106,6 +106,7 @@ python -m fiction --example ferry --compare
 python -m unittest discover -s tests
 python -m scripts.trace
 python notebooks/build_fiction.py --check
+python -m notebooks.build_reader --check
 ```
 
 小说测试复核题目、对照输出、每项计数、版本指纹和笔记本。脚本在内存中重建投标样本，核对其摘要和训练记录。视觉部分检查版本、存档指纹配置、训练日志与样本计数。需要核对真实图片索引时，在已经运行 `catalog.prepare` 的云主机加上 `--cache /content/abo`。
@@ -120,4 +121,4 @@ python notebooks/build_fiction.py --check
 
 ### English
 
-Three personal projects cover bid amendments, draft product listings and Chinese fiction writing. All four LoRA adapters were trained on a single Colab T4 per run. The inputs come from simulated tender data, public ABO photographs and historical Chinese novels. Start with [the fiction notebook](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb), [all releases](https://github.com/Chai1026/ai-delivery-lab/releases), [run records](docs/training) or [raw examples](docs/examples). Review all suggestions before use.
+Three personal projects cover bid amendments, draft product listings and Chinese fiction writing. All four LoRA adapters were trained on a single Colab T4 per run. The inputs come from simulated tender data, public ABO photographs and historical Chinese novels. Start with [24 paired scenes](docs/fiction-reader.md), [the fiction notebook](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb), [all releases](https://github.com/Chai1026/ai-delivery-lab/releases), [run records](docs/training) or [raw examples](docs/examples). Review all suggestions before use.

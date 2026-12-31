@@ -2,7 +2,7 @@
 
 **给定一句人物台词，能不能把说话前后的事也写出来？**
 
-[打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [下载 LoRA](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.1.0) · [阅读 24 组默认试写](examples/drafts.json) · [查看训练日志](training/fiction.json)
+[打开写作笔记本](https://colab.research.google.com/github/Chai1026/ai-delivery-lab/blob/v1.1.0/notebooks/fiction.ipynb) · [下载 LoRA](https://github.com/Chai1026/ai-delivery-lab/releases/tag/v1.1.0) · [双稿对读 · 24 题](fiction-reader.md) · [查看训练日志](training/fiction.json)
 
 > 渡口的灯灭了三回，沈七才把船靠上石阶。岸上等着个青衣妇人，一手提了只空鸟笼，一手把两个人的船钱搁在跳板上。沈七望了望她身后，只有一条辘辘作响的空巷。
 
